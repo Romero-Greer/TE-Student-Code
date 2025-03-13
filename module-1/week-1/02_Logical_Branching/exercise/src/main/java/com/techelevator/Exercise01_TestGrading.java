@@ -1,12 +1,10 @@
 package com.techelevator;
 
 public class Exercise01_TestGrading {
-
     /*
     Grade-o-matic Incorporated has a program to grade student tests.
     The problems below ask you to implement the logic for returning a grade based on a student's test score.
      */
-
     /*
     Grade-o-matic v1.0 scores tests as pass-fail.
     A score of 70 or higher is a passing score. Anything lower is a failing score.
@@ -17,9 +15,14 @@ public class Exercise01_TestGrading {
     gradeTestPassFail(70) ➔ true
     gradeTestPassFail(45) ➔ false
      */
+    private final int PASSING_GRADE = 70;
     public boolean gradeTestPassFail(int score) {
-        return false;
-    }
+        if (score >= PASSING_GRADE){
+        return true;
+    } else {
+            return false;
+        }
+        }
 
     /*
     Grade-o-matic received numerous requests from customers to grade using a point-based system.
@@ -36,9 +39,18 @@ public class Exercise01_TestGrading {
     gradeTestNumeric(45) ➔ 1
     gradeTestNumeric(10) ➔ 0
      */
+
     public int gradeTestNumeric(int score) {
-        return 0;
-    }
+        if (score >= 90) {
+            return 3;
+        } else if (score >= 50 && score < 90) {
+            return 2;
+        } else if (score >= 25 && score < 50) {
+            return 1;
+        } else {
+            return 0;
+            }
+        }
 
     /*
     Grade-o-matic has received even more requests to grade using the classic letter scale.
@@ -56,6 +68,17 @@ public class Exercise01_TestGrading {
     gradeTestLetter(45) ➔ 'F'
      */
     public char gradeTestLetter(int score) {
-        return ' ';
+        if (score >= 90) {
+            return 'A';
+        } else if (score >= 80 && score < 90) {
+            return 'B';
+        } else if (score >= 70 && score < 80) {
+            return 'C';
+        } else if (score >= 60 && score < 70) {
+            return 'D';
+        } else {
+            return 'F';
+        }
     }
 }
+

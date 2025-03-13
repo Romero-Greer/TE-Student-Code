@@ -25,7 +25,11 @@ public class Exercise03_ShippingTotal {
      * calculateShippingRate(45) ➔ 0.75
      */
     public double calculateShippingRate(int weightPounds) {
-        return 0.0;
+        if (weightPounds > MAX_WEIGHT_POUNDS) {
+            return 0.75;
+        } else {
+            return 0.50;
+        }
     }
 
     /*
@@ -43,7 +47,8 @@ public class Exercise03_ShippingTotal {
      * calculateShippingTotal(45) ➔ 33.75
      */
     public double calculateShippingTotal(int weightPounds) {
-        return 0.0;
+        double totalAmount = calculateShippingRate(weightPounds) * weightPounds;
+        return totalAmount;
     }
 
     /*
