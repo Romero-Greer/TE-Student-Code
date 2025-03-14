@@ -70,7 +70,12 @@ public class Exercise03_ShippingTotal {
      * calculateShippingTotal(45, true) ➔ 30.375
      */
     public double calculateShippingTotal(int weightPounds, boolean hasDiscount) {
-        return 0.0;
+        double totalAmount = calculateShippingRate(weightPounds) * weightPounds;
+        if (hasDiscount) {
+            totalAmount = totalAmount - (totalAmount * .10);
+            return totalAmount;
+        } else {
+            return totalAmount;
+        }
     }
-
-}
+    }

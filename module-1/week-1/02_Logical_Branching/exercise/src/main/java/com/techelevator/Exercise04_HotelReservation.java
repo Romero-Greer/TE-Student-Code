@@ -26,7 +26,14 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3) ➔ 269.97
      */
     public double calculateStayTotal(int numberOfNights) {
-        return 0.0;
+        double totalAmount;
+        if (numberOfNights < 3) {
+            totalAmount = numberOfNights * DAILY_RATE;
+            return totalAmount;
+        } else {
+            totalAmount = numberOfNights * DISCOUNT_RATE;
+            return totalAmount;
+        }
     }
 
     /*
@@ -41,7 +48,20 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true) ➔ 344.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking) {
-        return 0.0;
+        double totalAmount;
+        double parkingTotal;
+        if (numOfTotalNights < 3) {
+            totalAmount = numOfTotalNights * DAILY_RATE;
+        } else {
+            totalAmount = numOfTotalNights * DISCOUNT_RATE;
+        }
+        if (includesParking) {
+            parkingTotal = numOfTotalNights * PARKING_RATE;
+            totalAmount = totalAmount + parkingTotal;
+            return totalAmount;
+        } else {
+            return totalAmount;
+        }
     }
 
     /*
@@ -61,6 +81,22 @@ public class Exercise04_HotelReservation {
     calculateStayTotal(3, true, true) ➔ 364.97
      */
     public double calculateStayTotal(int numOfTotalNights, boolean includesParking, boolean includesLateCheckout) {
-        return 0.0;
+        double totalAmount;
+        double parkingTotal;
+        if (numOfTotalNights < 3) {
+            totalAmount = numOfTotalNights * DAILY_RATE;
+        } else {
+            totalAmount = numOfTotalNights * DISCOUNT_RATE;
+        }
+        if (includesParking) {
+            parkingTotal = numOfTotalNights * PARKING_RATE;
+            totalAmount = totalAmount + parkingTotal;
+        }
+        if (includesLateCheckout) {
+            totalAmount = totalAmount + LATE_CHECKOUT_FEE;
+            return totalAmount;
+        } else {
+            return totalAmount;
+        }
     }
 }

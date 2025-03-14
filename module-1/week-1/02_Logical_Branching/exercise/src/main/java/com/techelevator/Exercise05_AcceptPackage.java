@@ -24,7 +24,11 @@ public class Exercise05_AcceptPackage {
     acceptPackage(50) ➔ false
      */
     public boolean acceptPackage(int weightPounds) {
-        return false;
+        if (weightPounds <= MAX_WEIGHT_POUNDS) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /*
@@ -41,7 +45,11 @@ public class Exercise05_AcceptPackage {
     acceptPackage(50, 36, 24, 12) ➔ false
      */
     public boolean acceptPackage(int weightPounds, int lengthInches, int widthInches, int heightInches) {
-        return false;
+        if (weightPounds <= MAX_WEIGHT_POUNDS && lengthInches <= MAX_DIMENSION_INCHES && widthInches <= MAX_DIMENSION_INCHES && heightInches <= MAX_DIMENSION_INCHES && (lengthInches * widthInches * heightInches) <= MAX_CUBIC_INCHES) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /*
@@ -64,6 +72,16 @@ public class Exercise05_AcceptPackage {
 	acceptPackage(50, 66, 10, 10, true) ➔ false (rejects package because weight is over 40 pounds, the surcharge does not apply to weight)
      */
     public boolean acceptPackage(int weightPounds, int lengthInches, int widthInches, int heightInches, boolean isSurchargePaid) {
-        return false;
+        if (isSurchargePaid) {
+            if (weightPounds <= MAX_WEIGHT_POUNDS && (lengthInches * widthInches * heightInches) <= MAX_CUBIC_INCHES) {
+                return true;
+            } else {
+                return false;
+            }
+        } else if (weightPounds <= MAX_WEIGHT_POUNDS && lengthInches <= MAX_DIMENSION_INCHES && widthInches <= MAX_DIMENSION_INCHES && heightInches <= MAX_DIMENSION_INCHES && (lengthInches * widthInches * heightInches) <= MAX_CUBIC_INCHES) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
