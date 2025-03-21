@@ -25,8 +25,16 @@ public class Exercise05_Weather {
 	belowFreezing([]) → 0
     */
 	public int belowFreezing(int[] dailyHighs) {
-		return 0;
-	}
+        int lowTemps = 0;
+        for (int i = 0; i < dailyHighs.length; i++) {
+            if (dailyHighs[i] <= FREEZING_TEMPERATURE) {
+                lowTemps += 1;
+            } else {
+                continue;
+            }
+        }
+        return lowTemps;
+    }
 
     /*
     GaleForce also needs to determine the hottest day when given an upcoming forecast.
@@ -43,7 +51,18 @@ public class Exercise05_Weather {
 	hottestDay([55]) → 55
     */
     public int hottestDay(int[] dailyHighs) {
-        return 0;
+        if (dailyHighs.length <= 1) {
+            return dailyHighs[0];
+        }
+        int highestTemp = dailyHighs[0];
+        for (int i = 0; i < dailyHighs.length; i++) {
+            if (highestTemp < dailyHighs[i]) {
+                highestTemp = dailyHighs[i];
+            } else {
+                continue;
+            }
+        }
+        return highestTemp;
     }
 
     /*
