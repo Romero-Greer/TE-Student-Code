@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Exercises {
@@ -16,7 +17,8 @@ public class Exercises {
 	 array2List( {"Left", "Right", "Forward", "Back"} )  ->  ["Left", "Right", "Forward", "Back"]
 	 */
 	public List<String> array2List(String[] stringArray) {
-		return null;
+        List<String> fruits = new ArrayList<>(Arrays.asList(stringArray));
+		return fruits;
 	}
 
 	/*
@@ -26,7 +28,11 @@ public class Exercises {
 	 list2Array( ["Left", "Right", "Forward", "Back"] )  ->  {"Left", "Right", "Forward", "Back"}
 	 */
 	public String[] list2Array(List<String> stringList) {
-		return null;
+        String[] repeat = new String[stringList.size()];
+        for (int i = 0; i < stringList.size(); i++) {
+            repeat[i] = stringList.get(i);
+        }
+		return repeat;
 	}
 
 	/*
@@ -37,7 +43,25 @@ public class Exercises {
 	 no4LetterWords( {"Jack", "Jill", "Jane", "John", "Jim"} )  ->  ["Jim"]
 	 */
 	public List<String> no4LetterWords(String[] stringArray) {
-		return null;
+        List<String> namesWithout4 = new ArrayList<>();
+        for (String length : stringArray) {
+            if (length.length() == 4) {
+                continue;
+            } else {
+                namesWithout4.add(length);
+            }
+        }
+        /*
+        for (int i = 0; i < stringArray.length; i++) {
+
+            if (stringArray[i].length() == 4) {
+                continue;
+            } else {
+                namesWithout4.add(stringArray[i]);
+            }
+        }
+        */
+		return namesWithout4;
 	}
 
 	/*
@@ -47,7 +71,18 @@ public class Exercises {
 	 arrayInt2ListDouble( {84, 99, 3285, 13, 877} ) -> [42, 49.5, 1642.5, 6.5, 438.5]
 	 */
 	public List<Double> arrayInt2ListDouble(int[] intArray) {
-		return null;
+        List<Double> arrayList2 = new ArrayList<>();
+        for (double number : intArray) {
+            number = number / 2.0;
+            arrayList2.add(number);
+        }
+        /*
+        double value;
+        for (int i = 0; i < intArray.length; i++) {
+           arrayList2.add(intArray[i] / 2.0);
+        }
+        */
+		return arrayList2;
 	}
 
 	/*
@@ -57,7 +92,8 @@ public class Exercises {
 	 findLargest( [-2, -6, -8] ) -> -2
 	 */
 	public Integer findLargest(List<Integer> integerList) {
-		return null;
+        List<Integer> largest = new ArrayList<>();
+                return null;
 	}
 
 	/*
