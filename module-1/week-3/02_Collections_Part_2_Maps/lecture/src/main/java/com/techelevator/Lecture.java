@@ -1,0 +1,33 @@
+package com.techelevator;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+
+public class Lecture {
+
+	public static void main(String[] args) {
+
+		System.out.println("####################");
+		System.out.println("        MAPS");
+		System.out.println("####################");
+		System.out.println();
+
+		// Order is not guaranteed
+		// Are made up of key-value pairs, each with their own datatype
+		// Keys are unique
+		// Values can be duplicated
+		// Are faster for searching via a technique called hashing
+
+		System.out.println("####################");
+		System.out.println("        SETS");
+		System.out.println("####################");
+		System.out.println();
+
+		// Order is not guaranteed
+		// Values are unique
+		// Are faster for searching via a technique called hashing
+
+	}
+
+}
