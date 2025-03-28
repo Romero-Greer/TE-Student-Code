@@ -22,7 +22,18 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, String> animalGroupName() {
-		return null;
+        Map<String, String> animalGroups = new HashMap<String, String>();
+        animalGroups.put("rhino", "crash");
+        animalGroups.put("giraffe", "tower");
+        animalGroups.put("elephant", "herd");
+        animalGroups.put("lion", "pride");
+        animalGroups.put("crow", "murder");
+        animalGroups.put("pigeon", "kit");
+        animalGroups.put("flamingo", "pat");
+        animalGroups.put("deer", "herd");
+        animalGroups.put("dog", "pack");
+        animalGroups.put("crocodile", "float");
+		return animalGroups;
 	}
 
 	/*
@@ -47,7 +58,17 @@ public class Exercises {
 	 *
 	 */
 	public double isItOnSale(Map<String, Double> itemsOnSale, String itemNumber) {
-		return -1.0;
+        if (itemsOnSale == null || itemNumber == null) {
+            return 0.00;
+        }
+        itemNumber = itemNumber.toUpperCase();
+        double percentOff = 0.00;
+        if (itemsOnSale.containsKey(itemNumber)) {
+            percentOff = itemsOnSale.get(itemNumber);
+        } else {
+                percentOff = 0.00;
+        }
+        return percentOff;
 	}
 
 	/*
@@ -63,8 +84,15 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> robPeterToPayPaul(Map<String, Integer> peterPaul) {
-		return null;
-	}
+            if (peterPaul.get("Peter") > 0 && peterPaul.get("Paul") < 1000) {
+                int halfPeter = peterPaul.get("Peter") / 2;
+                int newPaul = peterPaul.get("Paul") + halfPeter;
+                int newPeter = peterPaul.get("Peter") - halfPeter;
+                peterPaul.put("Peter", newPeter);
+                peterPaul.put("Paul", newPaul);
+            }
+        return peterPaul;
+    }
 
 	/*
 	 * Modify and return the given Map as follows: if "Peter" has $50 or more, AND "Paul" has $100 or more,
@@ -76,7 +104,19 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> peterPaulPartnership(Map<String, Integer> peterPaul) {
-		return null;
+        Map<String, Integer> partnershipIncluded = new HashMap<String, Integer>();
+        if (peterPaul.get("Peter") >= 5000 && peterPaul.get("Paul") >= 10000 ) {
+            int newPeter = peterPaul.get("Peter") - (peterPaul.get("Peter") / 4);
+            int newPaul = peterPaul.get("Paul") - (peterPaul.get("Paul") / 4);
+            int partnership = (peterPaul.get("Peter") / 4) + (peterPaul.get("Paul") / 4);
+            partnershipIncluded.put("Peter", newPeter);
+            partnershipIncluded.put("Paul", newPaul);
+            partnershipIncluded.put("Partnership", partnership);
+        } else {
+            partnershipIncluded.put("Peter", peterPaul.get("Peter"));
+            partnershipIncluded.put("Paul", peterPaul.get("Paul"));
+        }
+		return partnershipIncluded;
 	}
 
 	/*
@@ -91,7 +131,11 @@ public class Exercises {
 	 * beginningAndEnding(["muddy", "good", "moat", "good", "night"]) → {"g": "d", "m": "t", "n": "t"}
 	 */
 	public Map<String, String> beginningAndEnding(String[] words) {
-		return null;
+        Map<String, String> firstAndLast = new HashMap<String, String>();
+        for (String mumboJumbo : words) {
+            firstAndLast.put(mumboJumbo.substring(0,1), mumboJumbo.substring(mumboJumbo.length()-1));
+        }
+		return firstAndLast;
 	}
 
 	/*
@@ -107,7 +151,16 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Integer> wordCount(String[] words) {
-		return null;
+        Map<String, Integer> repeatWords = new HashMap<String, Integer>();
+        for (String word : words) {
+            if (repeatWords.containsKey(word)) {
+                // If it exists, increment its count
+                repeatWords.put(word, repeatWords.get(word) + 1);
+            } else {
+                repeatWords.put(word, 1);
+            }
+        }
+		return repeatWords;
 	}
 
 	/*
@@ -122,7 +175,15 @@ public class Exercises {
 	 *
 	 */
 	public Map<Integer, Integer> integerCount(int[] ints) {
-		return null;
+        Map<Integer, Integer> count = new HashMap<Integer, Integer>();
+        for (int inter : ints) {
+            if (count.containsKey(inter)) {
+                count.put(inter, count.get(inter) + 1);
+            } else {
+                count.put(inter, 1);
+            }
+        }
+		return count;
 	}
 
 	/*
@@ -135,6 +196,12 @@ public class Exercises {
 	 *
 	 */
 	public Map<String, Boolean> wordMultiple(String[] words) {
+        Map<String, Boolean> multiWord = new HashMap<String, Boolean>();
+        for (String word : words) {
+            if (multiWord.containsKey(word)) {
+
+            }
+        }
 		return null;
 	}
 
@@ -148,9 +215,14 @@ public class Exercises {
 	 * 	 → {"SKU1": 100, "SKU2": 64, "SKU3": 44, "SKU4": 5}
 	 *
 	 */
-	public Map<String, Integer> consolidateInventory(Map<String, Integer> mainWarehouse,
-			Map<String, Integer> remoteWarehouse) {
-		return null;
+	public Map<String, Integer> consolidateInventory(Map<String, Integer> mainWarehouse, Map<String, Integer> remoteWarehouse) {
+        Map<String, Integer> combinedMap = new HashMap<String, Integer>();
+        for (Map.Entry<String, Integer> map1 : mainWarehouse.entrySet()) {
+            String key = map1.getKey();
+            int mapValue = map1.getValue();
+            combinedMap.put(key, combinedMap.getOrDefault(key, 0) + mapValue);
+        }
+        return combinedMap;
 	}
 
 	/*

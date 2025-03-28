@@ -92,8 +92,13 @@ public class Exercises {
 	 findLargest( [-2, -6, -8] ) -> -2
 	 */
 	public Integer findLargest(List<Integer> integerList) {
-        List<Integer> largest = new ArrayList<>();
-                return null;
+        int largest = integerList.get(0);
+        for (int biggestValue:integerList) {
+            if (biggestValue > largest) {
+                largest = biggestValue;
+            }
+        }
+        return largest;
 	}
 
 	/*
@@ -103,7 +108,13 @@ public class Exercises {
 	 oddOnly( {734, 233, 782, 811, 3, 9999} ) -> [233, 811, 3, 9999]
 	 */
 	public List<Integer> oddOnly(Integer[] integerArray) {
-		return null;
+        List<Integer> odds = new ArrayList<>();
+        for (int num : integerArray) {
+            if (num % 2 > 0 || num % 2 < 0) {
+                odds.add(num);
+            }
+         }
+		return odds;
 	}
 
 	/*
@@ -114,7 +125,16 @@ public class Exercises {
 	 foundIntTwice( [9, 9, 44, 2, 88, 9], 9) -> true
 	 */
 	public boolean foundIntTwice(List<Integer> integerList, int intToFind) {
-		return false;
+        int sum = 0;
+        for (int num : integerList) {
+            if (intToFind == num) {
+                sum++;
+            }
+            if (sum >= 2) {
+                return true;
+            }
+        }
+        return false;
 	}
 
 	/*
@@ -130,7 +150,19 @@ public class Exercises {
 	HINT: To convert an Integer x to a String, you can use x.toString() in your code. For example, if x = 1, then x.toString() returns "1."
 	 */
 	public List<String> fizzBuzzList(Integer[] integerArray) {
-		return null;
+        List<String> transfer = new ArrayList<>();
+        for (int num : integerArray) {
+            if (num % 3 ==0 && num % 5 == 0) {
+                transfer.add("FizzBuzz");
+            } else if (num % 5 == 0) {
+                transfer.add("Buzz");
+            } else if (num % 3 == 0) {
+                transfer.add("Fizz");
+            } else {
+                transfer.add(Integer.toString(num));
+            }
+        }
+		return transfer;
 	}
 
 	/*
