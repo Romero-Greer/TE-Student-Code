@@ -40,6 +40,8 @@ public class App {
          See README for additional details.
          */
 
+        System.out.println("Hello!");
+
     }
 
     private void run() {
