@@ -15,6 +15,7 @@ public class RectangleWall extends Wall {
         this.length = length;
         this.height = height;
     }
+    @Override
     public int getArea() {
         return (this.length * this.height);
     }

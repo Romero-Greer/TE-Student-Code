@@ -1,37 +1,38 @@
 Bug 1
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: CigarParty
+Description of bug root cause: Was not inclusive on the Max and Min boundaries (40 & 60)
+Description of how bug was fixed: Change '<' and  '>' to '<=' and '>='
+Description of test added to catch bug: assertTrue(party.haveParty(40,false));
+                                        assertTrue(party.haveParty(60, false));
 
 Bug 2
 -----
-Class where bug was found:
-Description of bug root cause:
+Class where bug was found: Finder
+Description of bug root cause: Doesn't accept null
 Description of how bug was fixed:
-Description of test added to catch bug:
+Description of test added to catch bug: assertNull(finder.findLargest(input));
 
 Bug 3
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: FrontTimes
+Description of bug root cause: i < n - 1
+Description of how bug was fixed: Change both loops to 'for (int i = 0; i < n; i++)'
+Description of test added to catch bug: assertEquals("ChoChoCho", frontTimes.generateString("Chocolate", 3));
 
 Bug 4
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: Less20
+Description of bug root cause: 'this' not needed.
+Description of how bug was fixed: remove 'this' from 'this.n' to make it just 'n'
+Description of test added to catch bug: assertTrue(less20.isLessThanMultipleOf20(38));
 
 Bug 5
 -----
-Class where bug was found:
-Description of bug root cause:
-Description of how bug was fixed:
-Description of test added to catch bug:
+Class where bug was found: Lucky 13
+Description of bug root cause: In the conditional logic '&&' was used instead of '||'
+Description of how bug was fixed: change the if statement to 'if (nums[i] == 1 || nums[i] == 3)'
+Description of test added to catch bug: assertFalse(lucky13.getLucky(new int[]{1, 2, 4}));
 
 Bug 6
 -----
