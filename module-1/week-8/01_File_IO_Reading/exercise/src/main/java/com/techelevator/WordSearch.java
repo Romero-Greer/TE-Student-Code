@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,9 +72,32 @@ public class WordSearch {
 	 * @throws IOException thrown if file could not be read or other related error
 	 */
 	public List<String> getMatchingLines(File file, String searchTerm, boolean isCaseSensitive, boolean includeLineNumbers) throws IOException {
+        List<String> matchingLines = new ArrayList<>();
+        int lineNumber = 0;
+        try (Scanner textFile = new Scanner(file)) {
+            while (textFile.hasNextLine()) {
+                String lineOfText = textFile.nextLine();
+                lineNumber++;
+                String lineToCheck = "";
+                String termToCheck = "";
 
-		return new ArrayList<>();
-
+                if (isCaseSensitive) {
+                    lineToCheck = lineOfText;
+                    termToCheck = searchTerm;
+                } else {
+                    lineToCheck = lineOfText.toLowerCase();
+                    termToCheck = searchTerm.toLowerCase();
+                }
+                if (includeLineNumbers && lineToCheck.contains(termToCheck)) {
+                    matchingLines.add(lineNumber + ") " + lineOfText);
+                } else if (!includeLineNumbers && lineToCheck.contains(termToCheck)) {
+                    matchingLines.add(lineOfText);
+                }
+            }
+            } catch(FileNotFoundException e){
+                throw new IOException("File not found: " + file.getAbsolutePath());
+            }
+            return matchingLines;
 	}
 
 	/**
@@ -82,8 +106,12 @@ public class WordSearch {
 	 * @return true if is a file and exists, otherwise false
 	 */
 	public boolean isFileValid(String path) {
-
-		return true;
+        File filePath = new File(path);
+        if (filePath.exists() && filePath.isFile()) {
+            return true;
+        } else {
+            return false;
+        }
 
 	}
 

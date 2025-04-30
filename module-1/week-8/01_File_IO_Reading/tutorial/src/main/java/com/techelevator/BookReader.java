@@ -13,7 +13,7 @@ public class BookReader {
          * through the copyright information at the top until it finds the start of the book content, and
          * then displays the content to the user. It also counts the total lines of book content between the
          * start and the end markers.
-         */
+         *
 
         /*
         Step 1: Prompt the user for a filename
@@ -27,6 +27,27 @@ public class BookReader {
         /*
         Step 2: Step Two: Open the book file and handle errors
          */
-
+        File bookFile = new File(filePath);
+        int lineCount = 0;
+        boolean inBookText = false;
+        try (Scanner fileInput = new Scanner(bookFile)) {
+            while (fileInput.hasNextLine()){
+                String lineOfText = fileInput.nextLine();
+                if (lineOfText.startsWith(BEGIN_MARKER)) {
+                    inBookText = true;
+                    continue;
+                }
+                if (lineOfText.startsWith(END_MARKER)) {
+                    break;
+                }
+                if (inBookText) {
+                    lineCount++;
+                    System.out.println(lineCount + ":" + lineOfText);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + bookFile.getAbsolutePath());
+        }
+        System.out.println("Found " + lineCount + " lines of text in " + filePath);
     }
 }
