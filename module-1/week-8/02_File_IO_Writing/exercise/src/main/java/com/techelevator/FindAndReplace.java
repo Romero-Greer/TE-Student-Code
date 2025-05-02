@@ -66,7 +66,13 @@ public class FindAndReplace {
      * @throws IOException thrown if file could not be read, written, or other related error
      */
     public void writeReplacedTextFile(File sourceFile, File destinationFile, String searchTerm, String replacementTerm) throws IOException {
-
+    try (Scanner dataInput = new Scanner(sourceFile);
+         PrintWriter dataOutput = new PrintWriter(destinationFile)){
+        while (dataInput.hasNextLine()) {
+            String lineOfText = dataInput.nextLine();
+            dataOutput.println(lineOfText.replace(searchTerm, replacementTerm));
+        }
+    }
     }
 
     /**

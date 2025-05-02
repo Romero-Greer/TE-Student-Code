@@ -61,7 +61,19 @@ public class FizzWriter {
      * @throws IOException thrown if file could not be read, written, or other related error
      */
     public void writeFizzBuzzFile(File destinationFile, int startNumber, int endNumber, String fizzValue, String buzzValue) throws IOException {
-
+    try (PrintWriter outputFile = new PrintWriter(destinationFile)) {
+        for(int i = startNumber; i <= endNumber; i++) {
+            if (i % 3 == 0 && i % 5 == 0) {
+                outputFile.println(fizzValue + buzzValue);
+            } else if (i % 3 == 0) {
+                outputFile.println(fizzValue);
+            } else if (i % 5 == 0) {
+                outputFile.println(buzzValue);
+            } else {
+                outputFile.println(i);
+            }
+        }
+    }
 	}
 
     /**
