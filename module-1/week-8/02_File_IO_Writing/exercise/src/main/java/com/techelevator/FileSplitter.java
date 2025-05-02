@@ -26,12 +26,8 @@ public class FileSplitter {
 
         System.out.println("---------------------");
 
-        try {
-            splitFileOrder(inputFile);
-        } catch (IOException e) {
-            System.out.println("An error occurred while searching text: " + e.getMessage());
-        }
-	}
+        splitFileOrder(inputFile);
+    }
     public void splitFileOrder(File sourceFile) {
         try {
             Scanner dataInput = new Scanner(sourceFile);
