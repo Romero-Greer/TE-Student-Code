@@ -11,6 +11,13 @@ public abstract class Item {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public String getCreator() {
+        return creator;
+    }
 
     public Item(String name, String creator) {
         this.id = UUID.randomUUID().toString();
@@ -18,5 +25,12 @@ public abstract class Item {
         this.creator = creator;
     }
     public abstract String getItemType(); //this type will be "book","movie", or "tool" to separate
+
+    @Override
+    public String toString() {
+        return "* " + name + "\n"
+                + " - Creator: " + creator + "\n"
+                + " - Id: " + id;
+    }
 
 }
