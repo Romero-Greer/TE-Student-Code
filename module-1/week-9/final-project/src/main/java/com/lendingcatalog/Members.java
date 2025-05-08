@@ -22,4 +22,8 @@ public class Members {
         this.lastName = lastName;
         this.fileName = fileName;
     }
+    @Override
+    public String toString() {
+        return firstName + " " + lastName + System.lineSeparator();
+    }
 }

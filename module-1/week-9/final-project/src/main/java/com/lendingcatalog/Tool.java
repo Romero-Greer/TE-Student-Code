@@ -34,6 +34,6 @@ public class Tool extends Item {
         return "* " + type + System.lineSeparator()
                 + " - Manufactured by: " + manufacturer + System.lineSeparator()
                 + " - Count: " + count + System.lineSeparator()
-                + " - Id: " + getId();
+                + " - Id: " + getId() + System.lineSeparator();
         }
     }

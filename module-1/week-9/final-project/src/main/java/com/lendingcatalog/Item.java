@@ -26,11 +26,11 @@ public abstract class Item {
     }
     public abstract String getItemType(); //this type will be "book","movie", or "tool" to separate
 
-    @Override
+/*    @Override
     public String toString() {
         return "* " + name + "\n"
                 + " - Creator: " + creator + "\n"
                 + " - Id: " + id;
-    }
+    }*/
 
 }

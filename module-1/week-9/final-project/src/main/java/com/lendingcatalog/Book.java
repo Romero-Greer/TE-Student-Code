@@ -35,6 +35,6 @@ public class Book extends Item {
         return "* " + title + System.lineSeparator()
                 + " - Written by: " + author + System.lineSeparator()
                 + " - Published: " + publishDate + System.lineSeparator()
-                + " - Id: " + getId();
+                + " - Id: " + getId() + System.lineSeparator();
     }
 }

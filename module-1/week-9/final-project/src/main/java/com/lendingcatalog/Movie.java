@@ -34,6 +34,6 @@ public class Movie extends Item {
         return "* " + title + System.lineSeparator()
                 + " - Directed by: " + director + System.lineSeparator()
                 + " - Released: " + releaseDate + System.lineSeparator()
-                + " - Id: " + getId();
+                + " - Id: " + getId() + System.lineSeparator();
     }
 }
