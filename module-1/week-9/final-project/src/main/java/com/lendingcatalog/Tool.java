@@ -31,9 +31,10 @@ public class Tool extends Item {
     }
     @Override
     public String toString() {
-        return "* " + type + System.lineSeparator()
+        return    " - Type of tool: " + type + System.lineSeparator()
                 + " - Manufactured by: " + manufacturer + System.lineSeparator()
                 + " - Count: " + count + System.lineSeparator()
                 + " - Id: " + getId() + System.lineSeparator();
         }
-    }
+
+}

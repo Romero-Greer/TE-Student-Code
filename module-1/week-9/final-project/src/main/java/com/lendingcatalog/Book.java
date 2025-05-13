@@ -3,11 +3,11 @@ package com.lendingcatalog;
 import java.time.LocalDate;
 
 public class Book extends Item {
-    private LocalDate publishDate;
+    private String publishDate;
     private String title;
     private String author;
 
-    public LocalDate getPublishDate() {
+    public String getPublishDate() {
         return publishDate;
     }
 
@@ -19,8 +19,8 @@ public class Book extends Item {
         return author;
     }
 
-    public Book (String title, String author, LocalDate publishDate){
-        super(title, author);
+    public Book (String title, String author, String publishDate){
+        super(title, author, publishDate);
         this.title = title;
         this.author = author;
         this.publishDate = publishDate;
@@ -30,9 +30,10 @@ public class Book extends Item {
     public String getItemType() {
         return "book";
     }
+
     @Override
     public String toString() {
-        return "* " + title + System.lineSeparator()
+        return    " - Book title: " + title + System.lineSeparator()
                 + " - Written by: " + author + System.lineSeparator()
                 + " - Published: " + publishDate + System.lineSeparator()
                 + " - Id: " + getId() + System.lineSeparator();

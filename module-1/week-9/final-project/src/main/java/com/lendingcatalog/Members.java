@@ -3,7 +3,7 @@ package com.lendingcatalog;
 public class Members {
     private String firstName = "";
     private String lastName = "";
-    private String fileName;
+    private String fileName = "";
 
     public String getFirstName() {
         return firstName;

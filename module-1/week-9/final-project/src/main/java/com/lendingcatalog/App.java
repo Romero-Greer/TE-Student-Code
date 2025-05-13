@@ -1,17 +1,18 @@
 package com.lendingcatalog;
 
+import javax.naming.NameNotFoundException;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 
 public class App {
-    Scanner userInput = new Scanner(System.in);
+    private Scanner userInput = new Scanner(System.in);
     private static final String FIELD_DELIMITER = "\\|";
     private static final String FILE_BASE_PATH = "src/main/resources/";
     private List<Members> member = new ArrayList<>();
-    private Map<Members, List<Item>> catalog = new HashMap<>();
+    //private Map<Members, List<Item>> catalog = new HashMap<>();
+    private Map<String, List<Item>> catalog = new HashMap<>();
 
     public static void main(String[] args) {
         App app = new App();
@@ -33,12 +34,12 @@ public class App {
                 Members memberInfo = new Members(firstName, lastName, fileName);
                 member.add(memberInfo);
                 List<Item> items = loadMemberItems(fileName);
-                catalog.put(memberInfo, items);
+                String memberName = firstName + " " + lastName;
+                catalog.put(memberName, items);
             }
         } catch (FileNotFoundException e) {
             System.out.println("Sorry, file could not be found " + e.getMessage());
         }
-        //System.out.println("Hello, welcome to the catalog!");
     }
         public List<Item> loadMemberItems(String fileName){
             List<Item> listOfItems = new ArrayList<>();
@@ -50,10 +51,10 @@ public class App {
                     String[] separateItems = lineOfText.split(FIELD_DELIMITER);
                     String type = separateItems[0];
                     if (type.equalsIgnoreCase("book")) {
-                        Book book = new Book(separateItems[1], separateItems[2], LocalDate.parse(separateItems[3]));
+                        Book book = new Book(separateItems[1], separateItems[2], separateItems[3]);
                         listOfItems.add(book);
                     } else if (type.equalsIgnoreCase("movie")) {
-                        Movie movie = new Movie(separateItems[1], separateItems[2], LocalDate.parse(separateItems[3]));
+                        Movie movie = new Movie(separateItems[1], separateItems[2], separateItems[3]);
                         listOfItems.add(movie);
                     } else if (type.equalsIgnoreCase("tool")) {
                         Tool tool = new Tool(separateItems[1], separateItems[2], Integer.parseInt(separateItems[3]));
@@ -61,38 +62,32 @@ public class App {
                     }
                 }
             } catch (FileNotFoundException e) {
-                System.out.println("Sorry, file could not be found " + e.getMessage());
+                System.out.println("Sorry, file could not be found. " + e.getMessage());
             }
             return listOfItems;
         }
     private void run() {
+        startMenu();
+    }
+    private void startMenu (){
+        boolean done = false;
         System.out.println("Hello, welcome to the catalog!");
-        System.out.println("------------------------------");
-        printMainMenuSelections();
-        int mainMenuSelection = promptForMenuSelection("Please enter your option: ");
-        if (mainMenuSelection == 1) {
-            displayFullCatalog();
-        }else if (mainMenuSelection == 2) {
+        while (!done) {
             System.out.println("------------------------------");
-            printFilterSelections();
-            int filterMenuSelection = promptForMenuSelection("Please enter your option: ");
-            if (filterMenuSelection == 1) {
-
-            }else if (filterMenuSelection == 2) {
-
-            }else if (filterMenuSelection == 3) {
-
-            }else if (filterMenuSelection == 4) {
-
-            } else if (filterMenuSelection == 0) {
-                run();
+            printMainMenuSelections();
+            int mainMenuSelection = promptForMenuSelection("Please enter your option: ");
+            if (mainMenuSelection == 1) {
+                displayFullCatalog();
+            } else if (mainMenuSelection == 2) {
+                printFilterSelections();
+            } else if (mainMenuSelection == 0) {
+                done = true;
+                System.out.println("Thank you for using the catalog app. We hope you return soon!");
+            } else {
+                System.out.println();
+                System.out.println("Not a valid option. Please choose from the options provided.");
             }
-
-        }else if (mainMenuSelection == 0) {
-            System.out.println("Thank you for using the catalog app. We hope you return soon!");
         }
-
-
     }
     private void printMainMenuSelections() {
         System.out.println("1: Display full catalog");
@@ -101,12 +96,41 @@ public class App {
         System.out.println();
     }
     private void printFilterSelections() {
-        System.out.println("1: Search by catalog user's name");
-        System.out.println("2: Search by item name (e.g. book title, movie title, or tool type)");
-        System.out.println("3: Search by creator (e.g. book author, movie director, or tool manufacturer)");
-        System.out.println("4: Search by year (e.g. book publication date or movie release date)");
-        System.out.println("0: Return to main menu");
-        System.out.println();
+        boolean done = false;
+        while (!done) {
+            System.out.println("------------------------------");
+            System.out.println("1: Search by catalog user's name");
+            System.out.println("2: Search by item name (e.g. book title, movie title, or tool type)");
+            System.out.println("3: Search by creator (e.g. book author, movie director, or tool manufacturer)");
+            System.out.println("4: Search by year (e.g. book publication date or movie release date)");
+            System.out.println("0: Return to main menu");
+            System.out.println();
+            int filterMenuSelection = promptForMenuSelection("Please enter your option: ");
+            if (filterMenuSelection == 1) {
+                String userNameSearch = getPromptInput("Please enter first AND last name of user (e.g. \"John Smith\"): ");
+                searchByNameFilter(userNameSearch);
+
+            } else if (filterMenuSelection == 2) {
+                String itemSearch = getPromptInput("Please enter the title or type: ");
+                searchByItemNameFilter(itemSearch);
+
+            } else if (filterMenuSelection == 3) {
+                String creatorSearch = getPromptInput("Please enter the name of the author, director, or manufacturer: ");
+                searchByItemCreator(creatorSearch);
+
+            } else if (filterMenuSelection == 4) {
+                String yearIn = getPromptInput("Please enter the publication year or release date by year only (e.g. yyyy): ");
+               /* if (yearIn.length() == 4){
+                    yearIn = yearIn + "-01-01";
+                    //This works, but head hurts and may be confusing if you ask for mm-dd, and results give items with different months and days and just takes the year. Not sure if date is supposed to be "yyyy-mm-dd" or if I can switch to int and just ask for year
+                }*/
+                //int yearSearch = Integer.parseInt(yearIn);
+                searchByYear(yearIn);
+
+            } else if (filterMenuSelection == 0) {
+                done = true;
+            }
+        }
     }
     private int promptForMenuSelection(String prompt) {
         System.out.println(prompt);
@@ -118,25 +142,103 @@ public class App {
         }
         return menuSelection;
     }
-    /*private int promptForFilterSelection(String prompt) {
+    private String getPromptInput(String prompt){
         System.out.println(prompt);
-        int filterSelection = 0;
-        try {
-            filterSelection = Integer.parseInt(userInput.nextLine());
-        } catch (NumberFormatException e) {
-            filterSelection = -1;
-        }
-        return filterSelection;
-    }*/
+        return userInput.nextLine();
+    }
     public void displayFullCatalog() {
-        for (Map.Entry<Members, List<Item>> fullCatalog : catalog.entrySet()) {
-            Members memberName = fullCatalog.getKey();
-            List<Item> memberItems = fullCatalog.getValue();
+        for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
+            String memberName = fullCatalog.getKey();
             System.out.println("------------------------------");
             System.out.println();
             System.out.println(memberName);
+            List<Item> memberItems = fullCatalog.getValue();
             for (Item items : memberItems) {
                 System.out.println(items);
+            }
+        }
+    }
+    public void searchByNameFilter (String userName) {
+            if (catalog.containsKey(userName)) {
+                System.out.println("------------------------------");
+                System.out.println();
+                System.out.println(catalog.get(userName));
+            } else {
+                System.out.println("------------------------------");
+                System.out.println();
+                System.out.println("--No matching items--");
+                System.out.println("Sorry, please make sure you are entering the first AND last name correctly (Case-sensitive).");
+                System.out.println();
+                System.out.println("------------------------------");
+            }
+    }
+    public void searchByItemNameFilter (String itemName) {
+        boolean firstTime = false;
+        for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
+            String memberName = fullCatalog.getKey();
+            firstTime = true;
+            List<Item> memberItems = fullCatalog.getValue();
+            for (Item items : memberItems) {
+                if (items.getName().toLowerCase().contains(itemName.toLowerCase())) {
+                    if (firstTime) {
+                        System.out.println("------------------------------");
+                        System.out.println();
+                        System.out.println(memberName);
+                        firstTime = false;
+                    }
+                    System.out.println();
+                    System.out.println(items);
+                }
+            }
+        }
+    }
+    public void searchByItemCreator (String itemCreator) {
+        boolean firstTime = false;
+        for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
+            String memberName = fullCatalog.getKey();
+            firstTime = true;
+            List<Item> memberItems = fullCatalog.getValue();
+            for (Item items : memberItems) {
+                if (items.getCreator().toLowerCase().contains(itemCreator.toLowerCase())) {
+                    if (firstTime) {
+                        System.out.println("------------------------------");
+                        System.out.println();
+                        System.out.println(memberName);
+                        firstTime = false;
+                    }
+                    System.out.println();
+                    System.out.println(items);
+                } /*else {
+                    System.out.println("------------------------------");
+                    System.out.println("--No matching items--");
+                    break;
+                    //printFilterSelections();
+                }*/
+            }
+        }
+    }
+    public void searchByYear(String year) {
+        boolean firstTime = false;
+        for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
+            String memberName = fullCatalog.getKey();
+            firstTime = true;
+            List<Item> memberItems = fullCatalog.getValue();
+            for (Item items : memberItems) {
+                if (items.getItemYear() != null && items.getItemYear().contains(year)){
+                    if (firstTime) {
+                        System.out.println("------------------------------");
+                        System.out.println();
+                        System.out.println(memberName);
+                        firstTime = false;
+                    }
+                    System.out.println();
+                    System.out.println(items);
+                } /*else {
+                    System.out.println("------------------------------");
+                    System.out.println("--No matching items--");
+                    break;
+                    //printFilterSelections();
+                }*/
             }
         }
     }
