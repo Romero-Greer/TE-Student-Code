@@ -1,24 +1,28 @@
 package com.lendingcatalog;
 
-import javax.naming.NameNotFoundException;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 
 public class App {
     private Scanner userInput = new Scanner(System.in);
     private static final String FIELD_DELIMITER = "\\|";
     private static final String FILE_BASE_PATH = "src/main/resources/";
-    private List<Members> member = new ArrayList<>();
+    //private List<Members> member = new ArrayList<>();
     //private Map<Members, List<Item>> catalog = new HashMap<>();
     private Map<String, List<Item>> catalog = new HashMap<>();
+    private File booksLog = new File(FILE_BASE_PATH + "logs/book-2025-05-13.log");
+    private File moviesLog = new File(FILE_BASE_PATH + "logs/movie-2025-05-13.log");
+    private File toolsLog = new File(FILE_BASE_PATH + "logs/tool-2025-05-13.log");
 
     public static void main(String[] args) {
         App app = new App();
         app.loadData();
         app.run();
-
     }
 
     private void loadData() {
@@ -31,8 +35,8 @@ public class App {
                 String firstName = separateMembers[0];
                 String lastName = separateMembers[1];
                 String fileName = separateMembers[2];
-                Members memberInfo = new Members(firstName, lastName, fileName);
-                member.add(memberInfo);
+                //Members memberInfo = new Members(firstName, lastName, fileName);
+                //member.add(memberInfo);
                 List<Item> items = loadMemberItems(fileName);
                 String memberName = firstName + " " + lastName;
                 catalog.put(memberName, items);
@@ -41,31 +45,43 @@ public class App {
             System.out.println("Sorry, file could not be found " + e.getMessage());
         }
     }
-        public List<Item> loadMemberItems(String fileName){
-            List<Item> listOfItems = new ArrayList<>();
-            File eachMembersItems = new File(FILE_BASE_PATH + fileName);
-            try {
-                Scanner memberItemsList = new Scanner(eachMembersItems);
-                while (memberItemsList.hasNextLine()) {
-                    String lineOfText = memberItemsList.nextLine();
-                    String[] separateItems = lineOfText.split(FIELD_DELIMITER);
-                    String type = separateItems[0];
-                    if (type.equalsIgnoreCase("book")) {
-                        Book book = new Book(separateItems[1], separateItems[2], separateItems[3]);
-                        listOfItems.add(book);
-                    } else if (type.equalsIgnoreCase("movie")) {
-                        Movie movie = new Movie(separateItems[1], separateItems[2], separateItems[3]);
-                        listOfItems.add(movie);
-                    } else if (type.equalsIgnoreCase("tool")) {
-                        Tool tool = new Tool(separateItems[1], separateItems[2], Integer.parseInt(separateItems[3]));
-                        listOfItems.add(tool);
-                    }
+    public List<Item> loadMemberItems(String fileName){
+        List<Item> listOfItems = new ArrayList<>();
+        File eachMembersItems = new File(FILE_BASE_PATH + fileName);
+        //File bookList = new File(FILE_BASE_PATH + "bookList.dat");
+        try (
+            Scanner memberItemsList = new Scanner(eachMembersItems);
+            PrintWriter bookListOutput = new PrintWriter(new FileOutputStream(booksLog, true));
+            PrintWriter movieListOutput = new PrintWriter(new FileOutputStream(moviesLog, true));
+            PrintWriter toolListOutput = new PrintWriter(new FileOutputStream(toolsLog, true))
+        ) {
+            while (memberItemsList.hasNextLine()) {
+                String lineOfText = memberItemsList.nextLine();
+                String[] separateItems = lineOfText.split(FIELD_DELIMITER);
+                String type = separateItems[0];
+                if (type.equalsIgnoreCase("book")) {
+                    Book book = new Book(separateItems[1], separateItems[2], separateItems[3]);
+                    listOfItems.add(book);
+                    bookListOutput.println("Book Created at " + LocalDate.now() + " " + LocalTime.now() + System.lineSeparator());
+                    bookListOutput.println(book);
+                } else if (type.equalsIgnoreCase("movie")) {
+                    Movie movie = new Movie(separateItems[1], separateItems[2], separateItems[3]);
+                    listOfItems.add(movie);
+                    movieListOutput.println("Movie Created at " + LocalDate.now() + " " + LocalTime.now() + System.lineSeparator());
+                    movieListOutput.println(movie);
+                } else if (type.equalsIgnoreCase("tool")) {
+                    Tool tool = new Tool(separateItems[1], separateItems[2], Integer.parseInt(separateItems[3]));
+                    listOfItems.add(tool);
+                    toolListOutput.println( "Tool Created at " + LocalDate.now() + " " + LocalTime.now() + System.lineSeparator());
+                    toolListOutput.println(tool);
                 }
-            } catch (FileNotFoundException e) {
-                System.out.println("Sorry, file could not be found. " + e.getMessage());
+                //Need to add something here for the "When item is not a tool, book, or movie." Not sure what yet.
             }
-            return listOfItems;
+        } catch (FileNotFoundException e) {
+            System.out.println("Sorry, file could not be found. " + e.getMessage());
         }
+        return listOfItems;
+    }
     private void run() {
         startMenu();
     }
@@ -151,9 +167,10 @@ public class App {
             String memberName = fullCatalog.getKey();
             System.out.println("------------------------------");
             System.out.println();
-            System.out.println(memberName);
+            System.out.println(memberName + "'s Items: ");
             List<Item> memberItems = fullCatalog.getValue();
             for (Item items : memberItems) {
+                System.out.println();
                 System.out.println(items);
             }
         }
@@ -166,10 +183,11 @@ public class App {
             } else {
                 System.out.println("------------------------------");
                 System.out.println();
+                System.out.println("*************************************************************************************");
                 System.out.println("--No matching items--");
-                System.out.println("Sorry, please make sure you are entering the first AND last name correctly (Case-sensitive).");
+                System.out.println("Please make sure you are entering the first AND last name correctly (Case-sensitive).");
+                System.out.println("*************************************************************************************");
                 System.out.println();
-                System.out.println("------------------------------");
             }
     }
     public void searchByItemNameFilter (String itemName) {
@@ -188,7 +206,13 @@ public class App {
                     }
                     System.out.println();
                     System.out.println(items);
-                }
+                } /*else {
+                    System.out.println("--No matching items--");
+                }*/
+                //Can't figure out yet how to add the "--No Matching items--" without causing issues to the output.
+                //If I add "break", it exits the list of items prematurely.
+                //If I don't, it prints "No matching items" for every item in every list that doesn't match.
+                //Need to find a way to search every list and print No matching items if it's not found in any of the lists.
             }
         }
     }

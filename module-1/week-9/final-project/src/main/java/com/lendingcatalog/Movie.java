@@ -1,6 +1,8 @@
 package com.lendingcatalog;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class Movie extends Item {
     private String releaseDate;
@@ -32,7 +34,8 @@ public class Movie extends Item {
 
     @Override
     public String toString() {
-        return    " - Movie title: " + title + System.lineSeparator()
+        return    //"Movie " + System.lineSeparator()
+                  " - Movie title: " + title + System.lineSeparator()
                 + " - Directed by: " + director + System.lineSeparator()
                 + " - Released: " + releaseDate + System.lineSeparator()
                 + " - Id: " + getId() + System.lineSeparator();

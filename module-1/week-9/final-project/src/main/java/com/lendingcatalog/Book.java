@@ -1,6 +1,8 @@
 package com.lendingcatalog;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class Book extends Item {
     private String publishDate;
@@ -33,7 +35,8 @@ public class Book extends Item {
 
     @Override
     public String toString() {
-        return    " - Book title: " + title + System.lineSeparator()
+        return    //"Book " + System.lineSeparator()
+                  " - Book title: " + title + System.lineSeparator()
                 + " - Written by: " + author + System.lineSeparator()
                 + " - Published: " + publishDate + System.lineSeparator()
                 + " - Id: " + getId() + System.lineSeparator();
