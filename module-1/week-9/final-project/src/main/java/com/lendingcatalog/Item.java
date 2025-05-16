@@ -39,7 +39,7 @@ public abstract class Item {
         this(name,creator);
         this.itemYear = itemYear;
     }
-    public abstract String getItemType(); //this type will be "book","movie", or "tool" to separate
-    //public abstract LocalDate getItemYear();
+    //public abstract String getItemType(); //this type will be "book","movie", or "tool" to separate
+
 
 }

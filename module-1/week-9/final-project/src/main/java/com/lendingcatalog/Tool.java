@@ -27,10 +27,10 @@ public class Tool extends Item {
         this.count = count;
     }
 
-    @Override
+    /*@Override
     public String getItemType() {
         return "tool";
-    }
+    }*/
     @Override
     public String toString() {
         return    //"Tool " + System.lineSeparator()

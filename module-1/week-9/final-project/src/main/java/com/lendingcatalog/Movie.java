@@ -27,10 +27,10 @@ public class Movie extends Item {
         this.director = director;
         this.releaseDate = releaseDate;
     }
-    @Override
+    /*@Override
     public String getItemType() {
         return "movie";
-    }
+    }*/
 
     @Override
     public String toString() {

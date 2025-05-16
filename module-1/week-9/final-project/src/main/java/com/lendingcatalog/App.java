@@ -74,8 +74,14 @@ public class App {
                     listOfItems.add(tool);
                     toolListOutput.println( "Tool Created at " + LocalDate.now() + " " + LocalTime.now() + System.lineSeparator());
                     toolListOutput.println(tool);
+                } else {
+                    continue;
                 }
                 //Need to add something here for the "When item is not a tool, book, or movie." Not sure what yet.
+                //update: Not sure if it's as easy as adding "continue" and skipping over it. but maybe? Remember to test
+                //update: Tested by adding "ball|basketball|wilson\1" and it did not show up in full catalog or under users items.
+                //pretty sure that's just because there's class, constructor, or anywhere for it to go when it reads it. nothing to do with the "continue".
+                //I don't think it needs adjustments.
             }
         } catch (FileNotFoundException e) {
             System.out.println("Sorry, file could not be found. " + e.getMessage());
@@ -87,6 +93,7 @@ public class App {
     }
     private void startMenu (){
         boolean done = false;
+        System.out.println("------------------------------");
         System.out.println("Hello, welcome to the catalog!");
         while (!done) {
             System.out.println("------------------------------");
@@ -138,7 +145,7 @@ public class App {
                 String yearIn = getPromptInput("Please enter the publication year or release date by year only (e.g. yyyy): ");
                /* if (yearIn.length() == 4){
                     yearIn = yearIn + "-01-01";
-                    //This works, but head hurts and may be confusing if you ask for mm-dd, and results give items with different months and days and just takes the year. Not sure if date is supposed to be "yyyy-mm-dd" or if I can switch to int and just ask for year
+                    //This works, but may be confusing if you ask for mm-dd, and results give items with different months and days and just takes the year. Not sure if date is supposed to be "yyyy-mm-dd" or if I can switch to int and just ask for year
                 }*/
                 //int yearSearch = Integer.parseInt(yearIn);
                 searchByYear(yearIn);
@@ -181,17 +188,16 @@ public class App {
                 System.out.println();
                 System.out.println(catalog.get(userName));
             } else {
-                System.out.println("------------------------------");
                 System.out.println();
-                System.out.println("*************************************************************************************");
+                System.out.println("------------------------------");
                 System.out.println("--No matching items--");
                 System.out.println("Please make sure you are entering the first AND last name correctly (Case-sensitive).");
-                System.out.println("*************************************************************************************");
-                System.out.println();
+
             }
     }
     public void searchByItemNameFilter (String itemName) {
         boolean firstTime = false;
+        boolean hasNoMatchingItems = true;
         for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
             String memberName = fullCatalog.getKey();
             firstTime = true;
@@ -206,18 +212,20 @@ public class App {
                     }
                     System.out.println();
                     System.out.println(items);
-                } /*else {
-                    System.out.println("--No matching items--");
-                }*/
-                //Can't figure out yet how to add the "--No Matching items--" without causing issues to the output.
-                //If I add "break", it exits the list of items prematurely.
-                //If I don't, it prints "No matching items" for every item in every list that doesn't match.
-                //Need to find a way to search every list and print No matching items if it's not found in any of the lists.
+                    hasNoMatchingItems = false;
+                }
             }
+        }
+        if (hasNoMatchingItems) {
+            System.out.println();
+            System.out.println("------------------------------");
+            System.out.println("--No matching items--");
+            System.out.println("Please make sure spelling is correct.");
         }
     }
     public void searchByItemCreator (String itemCreator) {
         boolean firstTime = false;
+        boolean hasNoMatchingItems = true;
         for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
             String memberName = fullCatalog.getKey();
             firstTime = true;
@@ -232,17 +240,20 @@ public class App {
                     }
                     System.out.println();
                     System.out.println(items);
-                } /*else {
-                    System.out.println("------------------------------");
-                    System.out.println("--No matching items--");
-                    break;
-                    //printFilterSelections();
-                }*/
+                    hasNoMatchingItems = false;
+                }
             }
+        }
+        if (hasNoMatchingItems) {
+            System.out.println();
+            System.out.println("------------------------------");
+            System.out.println("--No matching items--");
+            System.out.println("Please make sure spelling is correct.");
         }
     }
     public void searchByYear(String year) {
         boolean firstTime = false;
+        boolean hasNoMatchingItems = true;
         for (Map.Entry<String, List<Item>> fullCatalog : catalog.entrySet()) {
             String memberName = fullCatalog.getKey();
             firstTime = true;
@@ -257,13 +268,15 @@ public class App {
                     }
                     System.out.println();
                     System.out.println(items);
-                } /*else {
-                    System.out.println("------------------------------");
-                    System.out.println("--No matching items--");
-                    break;
-                    //printFilterSelections();
-                }*/
+                    hasNoMatchingItems = false;
+                }
             }
+        }
+        if (hasNoMatchingItems) {
+            System.out.println();
+            System.out.println("------------------------------");
+            System.out.println("--No matching items--");
+            System.out.println("Please make sure you are only typing the year and using 4 digits (e.g. 2005).");
         }
     }
 }

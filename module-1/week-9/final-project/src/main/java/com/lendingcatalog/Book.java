@@ -28,10 +28,10 @@ public class Book extends Item {
         this.publishDate = publishDate;
     }
 
-    @Override
+   /* @Override
     public String getItemType() {
         return "book";
-    }
+    }*/
 
     @Override
     public String toString() {
