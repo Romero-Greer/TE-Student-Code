@@ -74,9 +74,9 @@ public class App {
                     listOfItems.add(tool);
                     toolListOutput.println( "Tool Created at " + LocalDate.now() + " " + LocalTime.now() + System.lineSeparator());
                     toolListOutput.println(tool);
-                } else {
+                } /*else {
                     continue;
-                }
+                }*/
                 //Need to add something here for the "When item is not a tool, book, or movie." Not sure what yet.
                 //update: Not sure if it's as easy as adding "continue" and skipping over it. but maybe? Remember to test
                 //update: Tested by adding "ball|basketball|wilson\1" and it did not show up in full catalog or under users items.
