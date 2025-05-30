@@ -13,7 +13,7 @@ FROM city
 WHERE population/area > 5000
 ORDER BY population_density DESC;
 
-SELECT ROUND(AVG(population),2) AS average_population
+SELECT AVG(population) AS average_population
 FROM state
 WHERE census_region = 'West';
 
@@ -25,27 +25,19 @@ SELECT SUM(population) AS south_population
 FROM state
 WHERE census_region = 'South';
 
-SELECT population AS largest_state_population
+SELECT MAX(population) AS largest_state_population
+FROM state;
+
+SELECT MIN(area) AS smallest_northeast_area
 FROM state
-ORDER BY population DESC
-LIMIT 1;
+WHERE census_region = 'Northeast';
 
-SELECT area AS smallest_northeast_area
-FROM state
-WHERE census_region = 'Northeast'
-ORDER BY area ASC
-LIMIT 1;
+SELECT MAX(population) AS largest_city_population
+FROM city;
 
-SELECT population  AS largest_city_population
+SELECT MIN(population) AS smallest_oregon_population
 FROM city
-ORDER BY population DESC
-LIMIT 1;
-
-SELECT population AS smallest_oregon_population
-FROM city
-WHERE state_abbreviation = 'OR'
-ORDER BY population ASC
-LIMIT 1;
+WHERE state_abbreviation = 'OR';
 
 SELECT ROUND(AVG(sales_tax), 2) AS average_sales_tax
 FROM state;
@@ -81,14 +73,29 @@ SELECT AVG(area) AS average_park_area
 FROM PARK
 WHERE has_camping = TRUE;
 
-SELECT population/area AS population_density
-FROM state
-ORDER BY population_density DESC
-LIMIT 1;
+SELECT MAX(population/area) AS population_density
+FROM state;
 
 SELECT COUNT(*) AS num_cities, state_abbreviation
 FROM city
 WHERE state_abbreviation != 'DC'
 GROUP BY state_abbreviation
 ORDER BY state_abbreviation;
+
+SELECT census_region, COUNT(*) AS num_states
+FROM state
+WHERE census_region IS NOT NULL
+GROUP BY census_region
+ORDER BY num_states DESC;
+
+SELECT state_abbreviation, MAX(population) AS city_population
+FROM city
+GROUP BY state_abbreviation
+ORDER BY city_population DESC;
+
+SELECT census_region, AVG(population) AS average_population, MIN(population) AS min_population, MAX(population) AS max_population 
+FROM state
+WHERE census_region IS NOT NULL
+GROUP BY census_region
+ORDER BY average_population DESC;
 

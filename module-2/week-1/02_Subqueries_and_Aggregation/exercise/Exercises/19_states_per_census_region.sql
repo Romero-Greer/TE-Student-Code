@@ -6,4 +6,4 @@ SELECT census_region, COUNT(*) AS num_states
 FROM state
 WHERE census_region IS NOT NULL
 GROUP BY census_region
-ORDER BY num_states DESC;
+ORDER BY census_region;
