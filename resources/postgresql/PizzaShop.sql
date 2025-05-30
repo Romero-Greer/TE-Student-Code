@@ -1,5 +1,3 @@
-SELECT size_id, size_description, diameter, base_price
-    FROM size;
-SELECT topping_name, additional_price
-    FROM topping
-	ORDER BY additional_price;
+SELECT COUNT(*) AS times_used
+    FROM pizza_topping
+    WHERE topping_name = 'Pineapple';
