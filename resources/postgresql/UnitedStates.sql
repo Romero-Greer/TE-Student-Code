@@ -3,7 +3,7 @@ SELECT city_name || ', ' || state_abbreviation AS name_and_state, population
 	WHERE state_abbreviation IN ('IN', 'WV', 'MI', 'PA', 'KY')
 	ORDER BY state_abbreviation ASC, city_name;
 	
-SELECT state_name || ' (' || state_nickname || ')'
+SELECT state_name || ' (' || state_nickname || ')' AS state_and_nickname
 	FROM state
 	WHERE state_nickname IS NOT NULL
 	ORDER BY state_nickname ASC;
@@ -39,10 +39,10 @@ SELECT MIN(population) AS smallest_oregon_population
 FROM city
 WHERE state_abbreviation = 'OR';
 
-SELECT ROUND(AVG(sales_tax), 2) AS average_sales_tax
+SELECT AVG(sales_tax) AS average_sales_tax
 FROM state;
 
-SELECT ROUND(AVG(population), 2) AS average_washington_population
+SELECT AVG(population) AS average_washington_population
 FROM city
 WHERE state_abbreviation = 'WA';
 
@@ -97,5 +97,5 @@ SELECT census_region, AVG(population) AS average_population, MIN(population) AS 
 FROM state
 WHERE census_region IS NOT NULL
 GROUP BY census_region
-ORDER BY average_population DESC;
+ORDER BY average_population ASC;
 
