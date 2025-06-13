@@ -23,23 +23,57 @@ public class JdbcPersonDao implements PersonDao {
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
 
         while (results.next()) {
-            personList = mapRowToPerson(results);
+            personList.add(mapRowToPerson(results));
         }
-        return null;
+        return personList;
     }
 
     @Override
     public Person getPersonById(int id) {
-        return new Person(-1, "Not implemented yet", null, null, "", "", "");
+        Person person = null;
+        String sql = "SELECT person_id, person_name, birthday, deathday, biography, profile_path, home_page FROM person WHERE person_id = ?";
+        SqlRowSet results = jdbcTemplate.queryForRowSet(sql, id);
+
+        while (results.next()) {
+            person = mapRowToPerson(results);
+        }
+        return person;
     }
 
     @Override
     public List<Person> getPersonsByName(String name, boolean useWildCard) {
-        return null;
+        List<Person> personList = new ArrayList<>();
+        String sql = null; //= "SELECT person_id, person_name, birthday, deathday, biography, profile_path, home_page" +
+                //" FROM person " +
+                //"WHERE person_name = ?";
+        String byName = null;
+        if (useWildCard) {
+            sql = "SELECT person_id, person_name, birthday, deathday, biography, profile_path, home_page FROM person WHERE LOWER(person_name) LIKE LOWER(?)";
+            byName = "%" + name + "%";
+        } else {
+            sql = "SELECT person_id, person_name, birthday, deathday, biography, profile_path, home_page FROM person WHERE LOWER(person_name) = LOWER(?)";
+            byName = name;
+        }
+        SqlRowSet results = jdbcTemplate.queryForRowSet(sql, byName);
+
+        while (results.next()) {
+            personList.add(mapRowToPerson(results));
+        }
+        return personList;
     }
 
     @Override
     public List<Person> getPersonsByCollectionName(String collectionName, boolean useWildCard) {
+        List<Person> personList = new ArrayList<>();
+        String sql = null;
+        String byCollectionName;
+        if (useWildCard) {
+            sql = "SELECT person_id, person_name, birthday, deathday, biography, profile_path, home_page " +
+                    "FROM person " +
+                    "WHERE person_name = ?";
+            byCollectionName = "%" + collectionName + "%";
+        }
+        SqlRowSet results = jdbcTemplate.queryForRowSet(sql, collectionName);
         return null;
     }
     private Person mapRowToPerson(SqlRowSet results) {
