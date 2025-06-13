@@ -5,7 +5,9 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
@@ -53,26 +55,86 @@ public class JdbcProjectDao implements ProjectDao {
 
 	@Override
 	public Project createProject(Project newProject) {
-		throw new DaoException("createProject() not implemented");
+		Project addProject = null;
+		String sql = "INSERT INTO project (name, from_date, to_date) VALUES (?, ?, ?) RETURNING project_id";
+
+		try {
+			int newProjectId = jdbcTemplate.queryForObject(sql, int.class, addProject.getName(), addProject.getFromDate(), addProject.getToDate());
+
+			addProject = getProjectById(newProjectId);
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to server or database", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
+		return addProject;
 	}
 	
 	@Override
 	public void linkProjectEmployee(int projectId, int employeeId) {
-		throw new DaoException("linkProjectEmployee() not implemented");
+		String sql = "INSERT INTO project_employee (project_id, employee_id) VALUES (?, ?)";
+
+		try {
+			jdbcTemplate.update(sql, projectId, employeeId);
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to server or database", e);
+		} catch (BadSqlGrammarException e) {
+			throw new DaoException("SQL syntax error", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
 	}
 
 	@Override
 	public void unlinkProjectEmployee(int projectId, int employeeId) {
-		throw new DaoException("unlinkProjectEmployee() not implemented");
+		String sql = "DELETE FROM project_employee WHERE project_id = ? AND employee_id = ?";
+		try {
+			jdbcTemplate.update(sql, projectId, employeeId);
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to server or database", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
 	}
 
 	@Override
 	public Project updateProject(Project project) {
-		throw new DaoException("updateProject() not implemented");
+		Project projectUpdate = null;
+		String sql = "UPDATE project SET name = ?, from_date = ?, to_date = ? WHERE project_id = ?";
+		try {
+			int affectedRows = jdbcTemplate.update(sql, project.getName(), project.getFromDate(), project.getToDate(), project.getId());
+			if (affectedRows == 0) {
+				throw new DaoException("Zero rows affected, expected at least one");
+			} else {
+				projectUpdate = getProjectById(project.getId());
+			}
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to server or database", e);
+		} catch (BadSqlGrammarException e) {
+			throw new DaoException("SQL syntax error", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
+		return projectUpdate;
 	}
 	@Override
 	public int deleteProjectById(int projectId) {
-		throw new DaoException("deleteProjectById() not implemented");
+		int rowsAffected = 0;
+		String sqlDeleteFromProject = "DELETE FROM project WHERE project_id = ?";
+		String sqlDeleteFromProjectEmployee = "DELETE FROM project_employee WHERE project_id = ?";
+
+		try {
+			jdbcTemplate.update(sqlDeleteFromProjectEmployee, projectId);
+
+			rowsAffected = jdbcTemplate.update(sqlDeleteFromProject, projectId);
+		} catch (CannotGetJdbcConnectionException e) {
+			throw new DaoException("Unable to connect to server or database", e);
+		} catch (BadSqlGrammarException e) {
+			throw new DaoException("SQL syntax error", e);
+		} catch (DataIntegrityViolationException e) {
+			throw new DaoException("Data integrity violation", e);
+		}
+		return rowsAffected;
 	}
 	
 	private Project mapRowToProject(SqlRowSet results) {
