@@ -1,43 +1,43 @@
 Bug 1
 -----
 Test that demonstrates problem:
-
+    getTimesheetsByEmployeeId_with_valid_employee_id_returns_list_of_timesheets_for_employee
 Expected output:
-
+    getTimesheetByEmployeeId(1) returns 2 values.
 Actual output:
-
+    getTimesheetByEmployeeId(1) returns 1 value
 How did you fix this bug?
-
+    Replace if statement with while so it doesn't only add 1 row.
 
 Bug 2
 -----
 Test that demonstrates problem:
-
+    getTimesheetsByProjectId_with_valid_project_id_returns_list_of_all_timesheets_for_project
 Expected output:
-
+    getTimesheetsByProjectId(1) returns 3 values.
 Actual output:
-
+    getTimesheetsByProjectId(1) returns 2 values.
 How did you fix this bug?
-
+    Replace the Where clause to project_id instead of employee_id
 
 Bug 3
 -----
 Test that demonstrates problem:
-
+    updateTimesheet_updates_timesheet
 Expected output:
-
+    updateTimesheet isBillable = false
 Actual output:
-
+    updateTimesheet data integrity violation
 How did you fix this bug?
-
+    Add isBillable to updateTimesheet in the SELECT statement. And add timesheet.isBillable to the update call for int = rowsAffected.
 
 Bug 4
 -----
 Test that demonstrates problem:
-
+    getBillableHours_returns_correct_total
 Expected output:
-
+    getBillableHours(2, 2) returns assertion error (billable = false)
 Actual output:
-
+    getBillableHours(2, 2) returns 2.0
 How did you fix this bug?
-
+    Add "AND billable = true to the WHERE statement in getBillableHours"
