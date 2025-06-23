@@ -23,7 +23,7 @@ public class Application {
         // Create the DAOs needed by the controller.
         //*****************************************************************************************
         // TODO: When you implement a new DAO, create an instance of it here, replacing the NULL
-        CustomerDao customerDao = null;
+        CustomerDao customerDao = new JdbcCustomerDao(dataSource);
         ProductDao productDao = null;
         SaleDao saleDao = null;
         LineItemDao lineItemDao = null;
