@@ -48,7 +48,7 @@ public class JdbcCustomerDao implements CustomerDao {
     @Override
     public Customer createCustomer(Customer newCustomer){
         Customer newestCustomer = null;
-        String sql = "INSERT INTO customer (name, street_address1, street_address2, city, state, zip_code" +
+        String sql = "INSERT INTO customer (name, street_address1, street_address2, city, state, zip_code)" +
                 "Values (?,?,?,?,?,?) " +
                 "RETURNING customer_id";
         try {
@@ -75,7 +75,7 @@ public class JdbcCustomerDao implements CustomerDao {
             if (affectedRows == 0) {
                 throw new DaoException("Zero rows affected, expected at least one");
             } else {
-                customerUpdate = getCustomerById(customerUpdate.getCustomerId());
+                customerUpdate = getCustomerById(updatedCustomer.getCustomerId());
             }
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);

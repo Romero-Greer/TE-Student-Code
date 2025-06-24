@@ -59,7 +59,7 @@ public class JdbcProjectDao implements ProjectDao {
 		String sql = "INSERT INTO project (name, from_date, to_date) VALUES (?, ?, ?) RETURNING project_id";
 
 		try {
-			int newProjectId = jdbcTemplate.queryForObject(sql, int.class, addProject.getName(), addProject.getFromDate(), addProject.getToDate());
+			int newProjectId = jdbcTemplate.queryForObject(sql, int.class, newProject.getName(), newProject.getFromDate(), newProject.getToDate());
 
 			addProject = getProjectById(newProjectId);
 		} catch (CannotGetJdbcConnectionException e) {
