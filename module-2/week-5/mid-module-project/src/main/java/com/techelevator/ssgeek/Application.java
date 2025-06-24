@@ -25,7 +25,7 @@ public class Application {
         // TODO: When you implement a new DAO, create an instance of it here, replacing the NULL
         CustomerDao customerDao = new JdbcCustomerDao(dataSource);
         ProductDao productDao = new JdbcProductDao(dataSource);
-        SaleDao saleDao = null;
+        SaleDao saleDao = new JdbcSaleDao(dataSource);
         LineItemDao lineItemDao = null;
         //*****************************************************************************************
 
