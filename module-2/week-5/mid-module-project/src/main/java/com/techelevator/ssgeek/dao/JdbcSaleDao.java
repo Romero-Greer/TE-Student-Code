@@ -14,7 +14,7 @@ import java.util.List;
 
 public class JdbcSaleDao implements SaleDao {
     private final JdbcTemplate jdbcTemplate;
-    private final String SALE_SELECT = "SELECT sale_id, customer_id, sale_date, ship_date FROM sale ";
+    private final String SALE_SELECT = "SELECT sa.sale_id, sa.customer_id, sa.sale_date, sa.ship_date, customer.name AS customer_name FROM sale sa ";
 
     public JdbcSaleDao(DataSource dataSource) {
         this.jdbcTemplate = new JdbcTemplate(dataSource);
@@ -22,7 +22,9 @@ public class JdbcSaleDao implements SaleDao {
     @Override
     public Sale getSaleById(int saleId) {
         Sale sale = null;
-        String sql = SALE_SELECT + "WHERE sale_id = ?";
+        String sql = SALE_SELECT +
+                "JOIN customer ON customer.customer_id = sa.customer_id " +
+                "WHERE sale_id = ?";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql, saleId);
 
         while (results.next()) {
@@ -35,6 +37,7 @@ public class JdbcSaleDao implements SaleDao {
     public List<Sale> getUnshippedSales() {
         List<Sale> saleList = new ArrayList<>();
         String sql = SALE_SELECT +
+                "JOIN customer ON customer.customer_id = sa.customer_id " +
                 "WHERE ship_date IS NULL";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
 
@@ -48,7 +51,8 @@ public class JdbcSaleDao implements SaleDao {
     public List<Sale> getSalesByCustomerId(int customerId) {
         List<Sale> saleList = new ArrayList<>();
         String sql = SALE_SELECT +
-                "WHERE customer_id = ?";
+                "JOIN customer ON customer.customer_id = sa.customer_id " +
+                "WHERE sa.customer_id = ?";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql, customerId);
 
         while (results.next()) {
@@ -60,10 +64,11 @@ public class JdbcSaleDao implements SaleDao {
     @Override
     public List<Sale> getSalesByProductId(int productId) {
         List<Sale> saleList = new ArrayList<>();
-        String sql = "SELECT sale.sale_id, sale.customer_id, sale_date, ship_date " +
+        String sql = "SELECT sale.sale_id, sale.customer_id, sale_date, ship_date, customer.name AS customer_name " +
                 "From sale " +
                 "JOIN line_item ON line_item.sale_id = sale.sale_id " +
-                "WHERE product_id = ?";
+                "JOIN customer ON customer.customer_id = sale.customer_id " +
+                "WHERE line_item.product_id = ?";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql, productId);
 
         while (results.next()) {
@@ -75,10 +80,11 @@ public class JdbcSaleDao implements SaleDao {
     @Override
     public Sale createSale(Sale newSale) {
         Sale newestSale = null;
-        String sql = "INSERT INTO sale (customer_id, sale_date, ship_date) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO sale (customer_id, sale_date, ship_date) VALUES (?, ?, ?) " +
+                "RETURNING sale_id";
 
         try {
-            int newSaleId = jdbcTemplate.queryForObject(sql, int.class, newSale.getCustomerId(), newSale.getSaleDate(), newSale.getShipDate());
+            Integer newSaleId = jdbcTemplate.queryForObject(sql, Integer.class, newSale.getCustomerId(), newSale.getSaleDate(), newSale.getShipDate());
 
             newestSale = getSaleById(newSaleId);
         } catch (CannotGetJdbcConnectionException e) {
@@ -141,9 +147,10 @@ public class JdbcSaleDao implements SaleDao {
         sale.setSaleId(results.getInt("sale_id"));
         sale.setCustomerId(results.getInt("customer_id"));
         sale.setSaleDate(results.getDate("sale_date").toLocalDate());
-        if (results.getDate("ship_date").toLocalDate() != null) {
+        if (results.getDate("ship_date") != null) {
             sale.setShipDate(results.getDate("ship_date").toLocalDate());
         }
+        sale.setCustomerName(results.getString("customer_name"));
         return sale;
     }
 }
