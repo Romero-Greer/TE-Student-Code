@@ -4,7 +4,6 @@ import com.techelevator.ssgeek.model.Customer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-//import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -66,10 +65,10 @@ public class JdbcCustomerDaoTest extends BaseDaoTest {
         updatedCustomer.setZipCode("00000");
 
         Customer customerUpdated = dao.updateCustomer(updatedCustomer);
-        assertNotNull(updatedCustomer, "updatedCustomer should not be null");
+        assertNotNull(customerUpdated, "updatedCustomer should not be null");
 
         Customer retrievedCustomer = dao.getCustomerById(1);
-        assertCustomersMatch(retrievedCustomer, updatedCustomer, "Customer was not updated successfully");
+        assertCustomersMatch(retrievedCustomer, customerUpdated, "Customer was not updated successfully");
     }
     private static Customer mapValueToCustomer(int customerId, String name, String streetAddress1, String streetAddress2, String city, String state, String zipCode) {
         Customer customer = new Customer();
