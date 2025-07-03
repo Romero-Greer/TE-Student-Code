@@ -2,6 +2,7 @@ package com.techelevator.locations.services;
 
 import com.techelevator.locations.model.Location;
 import com.techelevator.util.BasicLogger;
+import org.springframework.http.MediaType;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
@@ -13,17 +14,51 @@ public class LocationService {
 
     public Location add(Location newLocation) {
         //Step Three: Add a location with POST
-        return null;
+        Location returnedLocation = null;
+        try {
+        returnedLocation = restClient.post()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(newLocation)
+                .retrieve()
+                .body(Location.class);
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return returnedLocation;
     }
 
     public boolean update(Location updatedLocation) {
         //Step Four: Modify a location with PUT
-        return false;
+        try {
+        restClient.put()
+                .uri("/" + updatedLocation.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(updatedLocation)
+                .retrieve()
+                .toBodilessEntity();
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return true;
     }
 
     public boolean delete(int id) {
         //Step Five: Delete a location with DELETE
-        return false;
+        try {
+        restClient.delete()
+                .uri("/" + id)
+                .retrieve()
+                .toBodilessEntity();
+        } catch (RestClientResponseException e) {
+            BasicLogger.log(e.getStatusCode().value() + " : " + e.getStatusText());
+        } catch (ResourceAccessException e) {
+            BasicLogger.log(e.getMessage());
+        }
+        return true;
     }
 
     public Location[] getAll() {
