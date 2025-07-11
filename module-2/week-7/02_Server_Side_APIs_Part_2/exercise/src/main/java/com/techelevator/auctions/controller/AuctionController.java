@@ -2,6 +2,8 @@ package com.techelevator.auctions.controller;
 
 import java.util.List;
 
+import com.techelevator.auctions.exception.DaoException;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -49,9 +51,23 @@ public class AuctionController {
     }
 
     @RequestMapping(path = "", method = RequestMethod.POST)
-    public Auction create(@RequestBody Auction auction) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public Auction create(@Valid @RequestBody Auction auction) {
         return auctionDao.createAuction(auction);
     }
-
+    @RequestMapping(path = "/{id}", method = RequestMethod.PUT)
+    public Auction get(@PathVariable int id, @Valid @RequestBody Auction auctionUpdate) {
+        try {
+            auctionUpdate.setId(id);
+            return auctionDao.updateAuction(auctionUpdate);
+        } catch (DaoException e){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Auction Not Found");
+        }
+    }
+    @RequestMapping(path = "/{id}", method = RequestMethod.DELETE)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable int id) {
+        auctionDao.deleteAuctionById(id);
+    }
 
 }

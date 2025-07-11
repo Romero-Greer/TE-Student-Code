@@ -3,13 +3,25 @@ package com.techelevator.auctions.model;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 public class Auction {
 
     private int id;
-    private String title;
+   /* private String title;
     private String description;
     private String user;
+    private double currentBid;*/
+    @NotBlank(message = "The title field must not be blank.")
+    private String title;
+
+    @NotBlank(message = "The description field must not be blank.")
+    private String description;
+
+    @NotBlank(message = "The user field must not be blank.")
+    private String user;
+
+    @Positive(message = "The currentBid field must be greater than 0.")
     private double currentBid;
 
     public Auction() {
@@ -73,6 +85,7 @@ public class Auction {
     public void setCurrentBid(double currentBid) {
         this.currentBid = currentBid;
     }
+
 
     @Override
     public String toString() {
