@@ -39,6 +39,11 @@ public class AuctionService {
         try {
             // TODO: Add code here to send the request to the API
             //  and get the auction from the response.
+            auction = restClient.get()
+                    .uri("/" + id)
+                    .header("Authorization", "Bearer" + authToken)
+                    .retrieve()
+                    .body(Auction.class);
 
         } catch (RestClientResponseException | ResourceAccessException e) {
             BasicLogger.log(e.getMessage());

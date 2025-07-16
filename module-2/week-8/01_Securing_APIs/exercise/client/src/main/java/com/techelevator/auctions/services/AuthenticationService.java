@@ -23,6 +23,15 @@ public class AuthenticationService {
         try {
             // TODO: Add code below to send the request to the API
             //  and get the token from the response.
+            TokenDto tokenDto = restClient.post()
+                    .uri("/login")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(credentialsDto)
+                    .retrieve()
+                    .body(TokenDto.class);
+            if (tokenDto != null) {
+                token = tokenDto.getToken();
+            }
 
         } catch (RestClientResponseException | ResourceAccessException e) {
             BasicLogger.log(e.getMessage());
