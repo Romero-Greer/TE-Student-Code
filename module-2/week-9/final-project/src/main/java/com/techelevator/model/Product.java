@@ -2,12 +2,12 @@ package com.techelevator.model;
 
 public class Product {
     private int productId;
-    private int productSku;
+    private String productSku;
     private String name;
     private String description;
     private String imageName;
     public Product() {}
-    public Product(int productId, int productSku, String name, String description, String imageName){
+    public Product(int productId, String productSku, String name, String description, String imageName){
         this.productId = productId;
         this.productSku = productSku;
         this.name = name;
@@ -22,11 +22,11 @@ public class Product {
         this.productId = productId;
     }
 
-    public int getProductSku() {
+    public String getProductSku() {
         return productSku;
     }
 
-    public void setProductSku(int productSku) {
+    public void setProductSku(String productSku) {
         this.productSku = productSku;
     }
 
