@@ -1,10 +1,13 @@
 package com.techelevator.model;
 
+import java.math.BigDecimal;
+
 public class Product {
     private int productId;
     private String productSku;
     private String name;
     private String description;
+    private BigDecimal price;
     private String imageName;
     public Product() {}
     public Product(int productId, String productSku, String name, String description, String imageName){
@@ -45,6 +48,13 @@ public class Product {
     public void setDescription(String description) {
         this.description = description;
     }
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
 
     public String getImageName() {
         return imageName;
@@ -60,6 +70,7 @@ public class Product {
                 ", productSku = " + productSku +
                 ", name = " + name +
                 ", description = " + description +
+                ", price = " + price +
                 ", imageName = " + imageName +
                 "}";
     }

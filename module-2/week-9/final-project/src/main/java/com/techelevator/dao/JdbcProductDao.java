@@ -6,10 +6,11 @@ import com.techelevator.model.User;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Component
 public class JdbcProductDao implements ProductDao{
     private final JdbcTemplate jdbcTemplate;
     public JdbcProductDao(JdbcTemplate jdbcTemplate) {
@@ -69,12 +70,32 @@ public class JdbcProductDao implements ProductDao{
         }
         return product;
     }
+
+    @Override
+    public Product getProductByProductId(int productId) {
+        Product product = null;
+        String sql = "SELECT * FROM products WHERE product_id = ?";
+
+        try {
+            SqlRowSet results = jdbcTemplate.queryForRowSet(sql, productId);
+
+            if (results.next()) {
+                product = mapRowToProducts(results);
+            }
+        }
+        catch (CannotGetJdbcConnectionException e) {
+            throw new DaoException("Unable to connect to server or database", e);
+        }
+        return product;
+    }
+
     private Product mapRowToProducts(SqlRowSet rs) {
         Product product = new Product();
         product.setProductId(rs.getInt("product_id"));
         product.setProductSku(rs.getString("product_sku"));
         product.setName(rs.getString("name"));
         product.setDescription(rs.getString("description"));
+        product.setPrice(rs.getBigDecimal("price"));
         product.setImageName(rs.getString("image_name"));
         return product;
     }

@@ -5,7 +5,8 @@ BEGIN TRANSACTION;
 -- Drop all db objects in the proper order
 -- *************************************************************************************************
 
-DROP TABLE IF EXISTS shopping_cart;
+DROP TABLE IF EXISTS cart_products;
+DROP TABLE IF EXISTS cart;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS users;
 
@@ -32,15 +33,22 @@ image_name varchar(50) NOT NULL,
 CONSTRAINT PK_product PRIMARY KEY (product_id)
 );
 
-CREATE TABLE shopping_cart (
+CREATE TABLE cart (
 cart_id SERIAL,
-user_id int NOT NULL,
+user_id int NOT NULL UNIQUE,
+CONSTRAINT PK_cart_id PRIMARY KEY(cart_id),
+CONSTRAINT FK_cart_user FOREIGN KEY(user_id) REFERENCES users (user_id)
+);
+
+CREATE TABLE cart_products (
+cart_products_id SERIAL,
+cart_id int NOT NULL,
 product_id int NOT NULL,
 quantity int,
-CONSTRAINT PK_shopping_cart PRIMARY KEY(cart_id),
-CONSTRAINT FK_shopping_cart_users FOREIGN KEY(user_id) REFERENCES users(user_id),
-CONSTRAINT FK_shopping_cart_products FOREIGN KEY(product_id) REFERENCES products(product_id),
-CONSTRAINT UQ_shopping_cart_user_product UNIQUE (user_id, product_id)
+CONSTRAINT PK_cart_products PRIMARY KEY(cart_products_id),
+CONSTRAINT FK_cart_products_cart FOREIGN KEY(cart_id) REFERENCES cart(cart_id),
+CONSTRAINT FK_cart_products_products FOREIGN KEY(product_id) REFERENCES products(product_id),
+CONSTRAINT UQ_cart_user_product UNIQUE (cart_id, product_id)
 );
 
 -- *************************************************************************************************

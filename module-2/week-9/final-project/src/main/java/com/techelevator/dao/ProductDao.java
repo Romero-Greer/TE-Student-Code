@@ -8,4 +8,5 @@ public interface ProductDao {
     List<Product> getProducts();
     Product getProductByName(String productName);
     Product getProductBySku(String productSku);
+    Product getProductByProductId(int productId);
 }
