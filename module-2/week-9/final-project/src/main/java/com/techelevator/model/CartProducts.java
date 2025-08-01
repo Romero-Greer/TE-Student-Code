@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public class CartProducts {
     private int cartProductId;
+    private int userId;
     private int cartId;
     //private int userId;
     private int productId;
@@ -12,8 +13,15 @@ public class CartProducts {
     private BigDecimal price;
     private BigDecimal subtotal;
     public CartProducts() {}
-    public CartProducts(int cartProductId, int cartId, int productId, int quantity, String name, BigDecimal price, BigDecimal subtotal){
+    public CartProducts(int userId, int cartId, int productId, int quantity) {
+        this.userId = userId;
+        this.cartId = cartId;
+        this.productId = productId;
+        this.quantity = quantity;
+    }
+    public CartProducts(int cartProductId, int userId, int cartId, int productId, int quantity, String name, BigDecimal price, BigDecimal subtotal){
         this.cartProductId = cartProductId;
+        this.userId = userId;
         this.cartId = cartId;
         //this.userId = userId;
         this.productId = productId;
@@ -29,6 +37,14 @@ public class CartProducts {
 
     public void setCartProductId(int cartProductId) {
         this.cartProductId = cartProductId;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public int getCartId() {
@@ -89,8 +105,8 @@ public class CartProducts {
 
     @Override
     public String toString() {
-        return "Cart: " +
-                "cartId = " + cartId +
+        return "Cart:" +
+                " cartId = " + cartId +
                 " productId = " + productId +
                 " quantity = " + quantity +
                 " name = " + name +
