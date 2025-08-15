@@ -19,3 +19,93 @@ ul {
   margin: 0;
   padding: 0;
 }
+aside {
+  position: fixed;                 /* stay in place when scrolling */
+  border-right: 1px solid rgba(0, 173, 238, 0.4); /* blue border */
+  height: 100vh;                    /* full viewport height */
+  width: 200px;                     /* fixed width */
+  background-color: white;
+}
+
+aside img {
+  width: 120px;                     /* resize logo */
+  display: block;
+  margin: 20px auto;                 /* center in sidebar */
+}
+
+main {
+  margin-left: 200px;                /* clear space for aside */
+  padding-left: 20px;                 /* extra clearance */
+  padding-right: 20px;
+}
+
+/* === Step Two: nav === */
+nav ul {
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  text-align: center;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(0, 173, 238, 0.4); /* blue border between items */
+  width: 80%;                        /* narrower than aside */
+  margin: 0 auto;                     /* center horizontally */
+  list-style: none;                   /* remove bullets */
+  padding: 10px 0;                    /* space inside */
+}
+
+/* no border above the first item */
+nav li:first-child {
+  border-top: none;
+}
+
+nav a {
+  font-weight: bold;
+  color: #00ADEE;
+  text-decoration: none;             /* remove underline */
+}
+
+/* underline the first link only */
+nav li:first-child a {
+  text-decoration: underline;
+}
+
+/* === Step Three: main header and banner === */
+header img {
+  height: 100px;                     /* resize header logo */
+  display: block;
+  margin-bottom: 20px;               /* space under logo */
+}
+
+main > img {
+  width: 100%;                       /* scale banner to container */
+  height: auto;
+}
+
+/* === Step Four: section layout === */
+section div {
+  width: 33%;
+  display: inline-block;             /* put side-by-side */
+  vertical-align: top;
+  padding: 20px;                      /* inner spacing */
+}
+
+section h2 {
+  color: #8CC36F;                     /* green headings */
+}
+
+section h2 i {
+  margin-right: 8px;                  /* space between icon and text */
+}
+
+/* add green border between first two columns */
+section div:nth-child(1),
+section div:nth-child(2) {
+  border-right: 1px solid rgba(170, 239, 135, 0.8);
+}
+
+/* spacing above section so it's not flush with banner */
+section {
+  margin-top: 20px;
+}
