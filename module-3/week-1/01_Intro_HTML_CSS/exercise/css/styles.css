@@ -1,0 +1,54 @@
+body {
+    background-color: #1e1e1e;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header h1 {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Image */
+img {
+    display: block;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+/* Section Headings */
+#facts-section h2,
+#quotes-section h2,
+#links-section h2 {
+    text-decoration: underline;
+}
+
+/* Table Styles */
+table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 60%;
+}
+th, td {
+    border: 1px solid white;
+    padding: 8px;
+    text-align: left;
+}
+
+/* Quotes */
+blockquote {
+    font-style: italic;
+    margin-left: 40px;
+}
+
+/* Links */
+ul {
+    list-style-type: disc;
+    margin-left: 40px;
+}
+a {
+    color: lightblue;
+}
