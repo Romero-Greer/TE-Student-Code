@@ -41,12 +41,122 @@ header img {
 
 .student-gray {
     color: #505355;
+    grid-area: quote;
 }
 
 .italic-text {
     font-style: italic;
+    grid-area: contact;
+    text-align: center;
+}
+
+#main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+        "headline headline picture"
+        "quote quote picture"
+        "profile profile contact"
+        "experience experience experience";
+        row-gap: 20px;
+        column-gap: 50px;
+        align-items: center;
+}
+
+#experience-grid {
+    /*display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-top: 20px;*/
+    grid-area: experience;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+        "code code"
+        "database database"
+        "web design";
+    row-gap: 20px;
+    column-gap: 50px;    
+}
+
+#experience-code {
+    grid-area: code;
+}
+
+#experience-database {
+    grid-area: database;
+}
+
+#experience-web {
+    grid-area: web;
+}
+
+#experience-design {
+    grid-area: design;
 }
 
 #student-picture img{
     border-radius: 50%;
+
+}
+
+#student-picture {
+    grid-area: picture;
+    text-align: center;
+}
+
+#student-profile {
+    grid-area: profile;
+}
+
+#headline {
+    grid-area: headline;
+}
+
+@media screen and (max-width: 1024px) {
+    #main-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "headline headline"
+            "quote picture"
+            "quote contact"
+            "profile profile"
+            "experience experience";
+        row-gap: 20px;
+        column-gap: 35px;
+    }
+
+    #experience-grid {
+        grid-template-areas: 
+            "code web"
+            "database design";
+        row-gap: 20px;
+        column-gap: 20px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    #main-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "headline"
+            "picture"
+            "contact"
+            "quote"
+            "profile"
+            "experience";
+        row-gap: 20px;
+        column-gap: 0;
+    }
+
+    #experience-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "code"
+            "web"
+            "database"
+            "design";
+        row-gap: 20px;
+        column-gap: 0;
+    }
 }
