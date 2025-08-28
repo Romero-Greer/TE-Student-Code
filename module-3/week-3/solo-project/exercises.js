@@ -16,7 +16,13 @@
  * @param {boolean} recommendation does the student have a recommendation
  * @returns {boolean} true if they are admitted
  */
-
+ function isAdmitted(gpa, satScore, recommendation) {
+    if(gpa >= 4.0 || satScore >= 1300 || (gpa >= 3.0 && recommendation) || (satScore >= 1200 && recommendation)) {
+        return true;
+    } else {
+        return false;
+    }
+ }
 /**
  * Write a function called isPhysicallyFit
  * It determines whether or not someone passes gitFit's physical fitness test.
@@ -34,7 +40,13 @@
  * @param {number} mileInMinutes
  * @returns {boolean} true if they pass
  */
-
+ function isPhysicallyFit(situps, pushups, mileInMinutes) {
+    if(mileInMinutes <= 10 || (situps >= 50 && pushups >= 50) || (situps >= 60 && mileInMinutes <= 12) || (pushups >= 60 && mileInMinutes <= 14)){
+    return true;
+    }else {
+        return false;
+    }
+ }
 /**
  * You are developing a game and need to write a function to determine whether a character makes it through a round of combat or gets knocked out. 
  * 
@@ -52,7 +64,14 @@
  * @param {object} combatRoll
  * @returns {boolean} true if they're knocked out
  */
-
+function isKnockedOut(combatRoll) {
+    const {currentHealth, damage, luck} = combatRoll;
+    if((damage > 20 && luck <= 0.5) || (damage >= currentHealth)){
+        return true;
+    } else {
+        return false;
+    }
+}
 /**
  * Did you know the average english word length is 4.7 characters?
  * To help visualize which words are "long", reverse all words that are five characters or longer in a given string.
@@ -69,7 +88,9 @@
  * @param {string} input
  * @returns {string}
  */
-
+function wordFlipper(string) {
+    if 
+}
 /**
  * Write a function called calculateTotal.
  * Given an array of numbers the function calculates a total from the array given some...peculiar rules.

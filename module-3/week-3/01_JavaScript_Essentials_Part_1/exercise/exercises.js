@@ -22,6 +22,13 @@ function sumNumbers(x, y) {
 */
 function sumAny(x = 0, y = 0) {
 
+  let numX = Number(x);
+  let numY = Number(y);
+  if (isNaN(numX) || isNaN(numY)) {
+    return NaN;
+  }
+
+  return numX + numY;
 }
 
 /* Exercise 2 - createPet
@@ -44,8 +51,15 @@ function sumAny(x = 0, y = 0) {
           }
 */
 function createPet(type, name, age, description) {
-
+return {
+  type: type.trim(),
+  name: name.trim(),
+  age: age,
+  isSenior: age >= 10,
+  description: description.trim()
 }
+}
+//console.log(createPet('dog', 'Ghost', 1.5, 'Black Lab with lots of energy'));
 
 /* Exercise 3 - isTeen
     Given 3 int values, return true if the number is in the range 13 to 19 inclusive.
@@ -56,8 +70,14 @@ function createPet(type, name, age, description) {
       isTeen(15) → true
 */
 function isTeen(number) {
-
+  if(number >= 13 && number <= 19){
+  return true;
+} else {
+  return false;
 }
+}
+//console.log(isTeen(15));
+//console.log(isTeen(12));
 
 /* Exercise 4 - formatAddress
     Given an object with the following properties:
@@ -79,8 +99,10 @@ function isTeen(number) {
         '526 Market St\nPhiladelphia, PA 19106'
 */
 function formatAddress(address) {
-
+  const { streetNumber, streetName, streetType, city, state, zip } = address;
+  return `${streetNumber} ${streetName} ${streetType}\n${city}, ${state} ${zip}`;
 }
+//console.log(formatAddress({streetNumber: 1627, streetName: 'S Beltline', streetType: 'Blvd', city: 'Columbia', state: 'SC', zip: '29205'}));
 
 /* Exercise 5 - average
     Given an array of numbers, return the average of all the values, as a string rounded to 2 decimals.
@@ -93,8 +115,17 @@ function formatAddress(address) {
       average([]) → '0.00'
 */
 function average(numberArray) {
-
+  if(numberArray.length === 0) {
+    return 0.00;
+  }
+  let sum = 0;
+  for(let i = 0; i < numberArray.length; i++) {
+    sum += numberArray[i];
+  }
+  average = sum/numberArray.length;
+  return average.toFixed(2);
 }
+//console.log(average([2,4,5,5]));
 
 /* Exercise 6 - getItemNumber
     Determine the item number from the product code.
@@ -113,8 +144,19 @@ function average(numberArray) {
       getItemNumber('1234567890') → '1234567890'
 */
 function getItemNumber(productCode) {
-
+  if(productCode.substring(0,1) === '0') {
+    return productCode.substring(productCode.length-8);
+  } else if (productCode.includes('XID')) {
+    let start = productCode.indexOf('XID');
+    let stop = productCode.indexOf('-');
+    return productCode.substring(start + 3, stop);
+  } else {
+    return productCode.substring(0,10);
+  }
 }
+//console.log(getItemNumber('0-324-ZID12345678'));
+//console.log(getItemNumber('XID012345-001'));
+//console.log(getItemNumber('1234567890A213B-020'));
 
 /* Exercise 7 - getItemStyle
     Determine the item style code from the product code.
@@ -129,7 +171,18 @@ function getItemNumber(productCode) {
       getItemStyle('1234567890-A2') → ''
 */
 function getItemStyle(productCode) {
-
+  function getItemStyle(productCode) {
+    let lastDash = productCode.lastIndexOf('-');
+    if (lastDash === -1) return '';
+  
+    let style = productCode.substring(lastDash + 1);
+  
+    if ((style.length === 3 || style.length === 4) && !isNaN(Number(style))) {
+      return style;
+    }
+  
+    return '';
+  }
 }
 
 /* Exercise 8 - extractOdds
@@ -146,8 +199,23 @@ function getItemStyle(productCode) {
       console.log(array1); // [2, 4]
 */
 function extractOdds(values) {
+  const odds = [];
+  let i = 0;
 
+  while (i < values.length) {
+    if (values[i] % 2 !== 0) {
+      // remove the odd number at index i and push it to odds array
+      odds.push(values.splice(i, 1)[0]);
+      // do NOT increment i here because splice shifts elements left
+    } else {
+      i++; // move to next element only if current is even
+    }
+  }
+
+  return odds;
 }
+//console.log(extractOdds([1, 2, 3, 4, 5]));
+
 
 /* Exercise 9 - matchingStrand
     Given a DNA strand, return the complementary strand. A and T are complements of each other, as are C and G.
@@ -164,8 +232,19 @@ function extractOdds(values) {
       matchingStrand('zattag') → null
 */
 function matchingStrand(dnaStrand = '') {
-
-}
+  const complement = { A: 'T', T: 'A', C: 'G', G: 'C' };
+  let result = '';
+  for (let i = 0; i < dnaStrand.length; i++) {
+    const base = dnaStrand[i].toUpperCase();
+    if (!complement[base]) {
+    return null; // invalid character found
+    }
+    result += complement[base];
+    }
+  
+    return result;
+  }
+console.log(matchingStrand('gcgtaat'));
 
 /* Exercise 10 - catsAndDogs
     Write a function that takes an array of Pet objects which have a 'type' property indicating the animal type.

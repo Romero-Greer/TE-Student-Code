@@ -17,6 +17,7 @@ As an example, the first problem is already complete:
 */
 function sumNumbers(x, y) {
   return x + y;
+  console.log(sum)
 }
 ```
 
