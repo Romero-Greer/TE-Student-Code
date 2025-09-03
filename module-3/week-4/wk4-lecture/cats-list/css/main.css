@@ -1,0 +1,13 @@
+td {
+    border: 1px solid;
+    padding: 5px;
+    width: 75px;
+}
+
+button.fed {
+    background-color: greenyellow;
+}
+
+button.hungry {
+    background-color: red;
+}
