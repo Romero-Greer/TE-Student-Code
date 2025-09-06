@@ -26,13 +26,18 @@ function setPageTitle() {
  * This function will loop over the array of groceries that was set above and add them to the DOM.
  */
 function displayGroceries() {
-  const ul = document.querySelector('ul');
+  const ul = document.getElementById('groceries');
   groceries.forEach((item) => {
     const li = document.createElement('li');
     li.textContent = item.name;
+
     const checkCircle = document.createElement('i');
-    checkCircle.setAttribute('class', 'far fa-check-circle');
+    checkCircle.classList.add('far', 'fa-check-circle', 'icon');
     li.appendChild(checkCircle);
+
+    li.addEventListener('click', () => markComplete(li));
+    li.addEventListener('dblclick', () => markIncomplete(li));
+
     ul.appendChild(li);
   });
 }
