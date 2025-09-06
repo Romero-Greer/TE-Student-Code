@@ -100,12 +100,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const numbers = document.querySelectorAll('.number');
   numbers.forEach(num => num.addEventListener('click', clickNumber));
 
-  document.getElementById('decimal').addEventListener('click', clickNumber);
-  document.getElementById('all-clear').addEventListener('click', clear);
+  document.querySelector('.decimal').addEventListener('click', clickNumber);
+  document.querySelector('.all-clear').addEventListener('click', clear);
 
   const operators = document.querySelectorAll('.operator');
   operators.forEach(op => op.addEventListener('click', clickOperator));
 
-  document.getElementById('equals').addEventListener('click', performOperation);
+  document.querySelector('.equal-sign').addEventListener('click', performOperation);
 });
 

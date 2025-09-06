@@ -26,7 +26,7 @@ function setPageTitle() {
  * This function will loop over the array of groceries that was set above and add them to the DOM.
  */
 function displayGroceries() {
-  const ul = document.getElementById('groceries');
+  const ul = document.querySelector('.shopping-list ul');
   groceries.forEach((item) => {
     const li = document.createElement('li');
     li.textContent = item.name;
@@ -35,7 +35,9 @@ function displayGroceries() {
     checkCircle.classList.add('far', 'fa-check-circle', 'icon');
     li.appendChild(checkCircle);
 
+    
     li.addEventListener('click', () => markComplete(li));
+    
     li.addEventListener('dblclick', () => markIncomplete(li));
 
     ul.appendChild(li);
@@ -59,7 +61,7 @@ function markIncomplete(item) {
 }
 
 function toggleAll() {
-  const items = document.querySelectorAll('#groceries li');
+  const items = document.querySelectorAll('.shopping-list ul li');
   const toggleButton = document.getElementById('toggleAll');
 
   if (allItemsIncomplete) {
