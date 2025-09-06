@@ -34,6 +34,40 @@ function setPageTitle(catsData) {
 
 function setCatsList(catsData) {
 
+  const tableElement = document,getElementById("cats-list");
+
+  catsData.cats.array.forEach(
+    cats => {
+      const rowElement = document.createElement("tr");
+      const moodCell = document.createElement("td");
+      moodCell.textContent = cat.mood;
+      const weightCell = document.createElement("td");
+      weightCell.textContent = cat.weight;
+      const soundButton = document.createElement("button");
+      soundButton.textContent = "Meow"
+      soundButton.addEventListener( 'click', () => { playCatSound(cat) } );
+      
+      const soundCell = document.createElement("td");
+      soundCell.appendChild(soundButton);
+      const feedButton = document.createElement("button");
+      feedButton.textContent = "Feed";
+      feedButton.classList.add("hungry");
+      // NOTE: using the event object allows us to access the DOM element
+      // that triggered the event by using the target attribute:
+      feedButton.addEventListener( 'click', (evt) => { markFed(evt.target) } )
+      const fedCell = document.createElement("td");
+      fedCell.appendChild(feedButton);
+
+      rowElement.appendChild(nameCell);
+      rowElement.appendChild(moodCell);
+      rowElement.appendChild(weightCell);
+      rowElement.appendChild(soundCell);
+      rowElement.appendChild(fedCell);
+
+      tableElement.appendChild(rowElement);
+    
+  });
+
 }
 
 //TODO: Implement this method:
@@ -42,6 +76,14 @@ function setCatsList(catsData) {
  * For all rows, identifies the Feed Button and change the text to "Fed"
  */
 function markAllFed() {
+  const allLastColumnBtns = document.querySelectorAll("#cats-list > tr > td:nth-last-child(1) > button");
+  allLastColumnBtns.forEach(
+    (btn) => {
+      btn.textContent = 'Fed';
+      btn.classList.remove('hungry');
+      btn.classList.add('fed');
+    }
+  )
 
 }
 
@@ -52,6 +94,7 @@ function markAllFed() {
  * @param {object} catObject 
  */
 function playCatSound(catObject) {
+  alert(catObject.name + " says " + catObject.sound)
 
 }
 
@@ -65,6 +108,9 @@ function playCatSound(catObject) {
 // CHALLENGE: Can you make this button flip back between a Fed and Hungry state?
 
 function markFed(buttonObject) {
+  buttonObject.classList.remove("hungry");
+  buttonObject.classList.add("fed");
+  buttonObject.textContent = 'Fed';
 
 }
 
