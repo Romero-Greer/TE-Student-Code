@@ -95,27 +95,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // add click event listener for the equal sign
   // should call the function performOperation
-  display = document.getElementById("display");
+  display = document.getElementById('display');
 
-  const numbers = document.querySelectorAll(".number");
-numbers.forEach(num => {
-  num.addEventListener("click", clickNumber);
-});
+  const numbers = document.querySelectorAll('.number');
+  numbers.forEach(num => num.addEventListener('click', clickNumber));
 
-// Decimal button
-const decimal = document.getElementById("decimal");
-decimal.addEventListener("click", clickNumber);
+  document.getElementById('decimal').addEventListener('click', clickNumber);
+  document.getElementById('all-clear').addEventListener('click', clear);
 
-const clearButton = document.getElementById("clear");
-clearButton.addEventListener("click", clear);
+  const operators = document.querySelectorAll('.operator');
+  operators.forEach(op => op.addEventListener('click', clickOperator));
 
-const operators = document.querySelectorAll(".operator");
-operators.forEach(op => {
-  op.addEventListener("click", clickOperator);
-});
-
-const equals = document.getElementById("equals");
-equals.addEventListener("click", performOperation);
-
+  document.getElementById('equals').addEventListener('click', performOperation);
 });
 
