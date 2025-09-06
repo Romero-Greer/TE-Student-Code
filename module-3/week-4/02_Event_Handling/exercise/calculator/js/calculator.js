@@ -72,7 +72,7 @@ function clear() {
 }
 
 // add event listener for when the DOM is loaded
-document.addEventListener('LOADED_EVENT_GOES_HERE', () => {
+document.addEventListener('DOMContentLoaded', () => {
 
   // set the variable called display declared at the top of this file equal to the display element
   // HINT: use its id #display to get a reference to it
@@ -95,6 +95,27 @@ document.addEventListener('LOADED_EVENT_GOES_HERE', () => {
 
   // add click event listener for the equal sign
   // should call the function performOperation
+  display = document.getElementById("display");
+
+  const numbers = document.querySelectorAll(".number");
+numbers.forEach(num => {
+  num.addEventListener("click", clickNumber);
+});
+
+// Decimal button
+const decimal = document.getElementById("decimal");
+decimal.addEventListener("click", clickNumber);
+
+const clearButton = document.getElementById("clear");
+clearButton.addEventListener("click", clear);
+
+const operators = document.querySelectorAll(".operator");
+operators.forEach(op => {
+  op.addEventListener("click", clickOperator);
+});
+
+const equals = document.getElementById("equals");
+equals.addEventListener("click", performOperation);
 
 });
 

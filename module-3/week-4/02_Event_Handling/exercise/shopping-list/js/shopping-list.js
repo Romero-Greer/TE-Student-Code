@@ -36,3 +36,65 @@ function displayGroceries() {
     ul.appendChild(li);
   });
 }
+
+function markComplete(item) {
+  if (!item.classList.contains("completed")) {
+    item.classList.add("completed");
+    const icon = item.querySelector(".icon");
+    if (icon) {
+      icon.classList.add("completed");
+    }
+  }
+}
+
+function markIncomplete(item) {
+  if (item.classList.contains("completed")) {
+    item.classList.remove("completed");
+    const icon = item.querySelector(".icon");
+    if (icon) {
+      icon.classList.remove("completed");
+    }
+  }
+}
+
+function toggleAll() {
+  const items = document.querySelectorAll("li");
+  const toggleButton = document.getElementById("toggleAll");
+
+  if (allItemsIncomplete) {
+    items.forEach(item => {
+      item.classList.add("completed");
+      const icon = item.querySelector(".icon");
+      if (icon) {
+        icon.classList.add("completed");
+      }
+    });
+    allItemsIncomplete = false;
+    toggleButton.innerText = "Mark All Incomplete";
+  } else {
+    items.forEach(item => {
+      item.classList.remove("completed");
+      const icon = item.querySelector(".icon");
+      if (icon) {
+        icon.classList.remove("completed");
+      }
+    });
+    allItemsIncomplete = true;
+    toggleButton.innerText = "Mark All Complete";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setPageTitle();
+  displayGroceries();
+
+  const items = document.querySelectorAll("li");
+  items.forEach(item => {
+    item.addEventListener("click", () => markComplete(item));
+    item.addEventListener("dblclick", () => markIncomplete(item));
+  });
+
+  const toggleButton = document.getElementById("toggleAll");
+  toggleButton.addEventListener("click", toggleAll);
+});
+
