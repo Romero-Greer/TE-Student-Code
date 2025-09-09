@@ -1,0 +1,35 @@
+.container {
+    display: grid;
+    grid-template-columns: 200px 700px 200px;
+    grid-template-areas:
+    "header header header"
+    "nav content side"
+    "footer footer footer";
+}
+
+header {
+    grid-area: header;
+    background-color: beige;
+    display: flex;
+    justify-content: center;
+}
+
+nav {
+    grid-area: nav;
+    background-color: aqua;
+}
+
+aside {
+    grid-area: side;
+    background-color: brown;
+}
+
+footer {
+    grid-area: footer;
+    background-color: violet;
+}
+
+main {
+    grid-area: content;
+    background-color: white;
+}

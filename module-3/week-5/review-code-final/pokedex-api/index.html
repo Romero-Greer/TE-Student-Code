@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js" defer></script>
+
+</head>
+<body>
+    <h1>Most popular pokemon</h1>
+    <form>
+        Select Pokemon: 
+        <select id="pokemon">
+            <option value="pikachu">Pikachu</option>
+            <option value="charizard">Charizard</option>
+            <option value="mewtwo">Mewtwo</option>
+            <option value="lucario">Lucario</option>
+            <option value="greninja">Greninja</option>
+          </select>
+
+          <button id="submitBtn">Retrieve Data</button>
+    </form>
+
+    <div id="main-content">
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
