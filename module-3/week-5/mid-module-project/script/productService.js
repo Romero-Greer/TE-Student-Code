@@ -62,4 +62,59 @@ let productService = {
     return this.allProducts;
   },
 
+  searchProducts(searchTerm) {
+    const term = searchTerm.toLowerCase();
+
+    return this.allProducts.filter(product => 
+      product.name.toLowerCase().includes(term)
+    );
+  }
+
 };
+
+//Just in case i messed something up:
+
+//<article class="product-card">
+//<div class="sku">SKU-001</div>
+//<div class="price">$1.99</div>
+//<div class="product-name action" data-id="1">A super product</div>
+//<div class="product-image">
+//  <img src="img/product_350x250.jpg">
+//</div>
+//<div class="cart">
+//  <i class="fa-solid fa-cart-plus icon action" title="Add item to cart"></i>
+//</div>
+//</article>
+//<article class="product-card">
+//<div class="sku">SKU-002</div>
+//<div class="price">$2.99</div>
+//<div class="product-name action" data-id="2">A super-duper product</div>
+//<div class="product-image">
+//  <img src="img/product_350x250.jpg">
+//</div>
+//<div class="cart">
+//  <i class="fa-solid fa-cart-plus icon action" title="Add item to cart"></i>
+//</div>
+//</article>
+//<article class="product-card">
+//<div class="sku">SKU-003</div>
+//<div class="price">$3.99</div>
+//<div class="product-name action" data-id="3">A super-duper-duper product</div>
+//<div class="product-image">
+//  <img src="img/product_350x250.jpg">
+//</div>
+//<div class="cart">
+//  <i class="fa-solid fa-cart-plus icon action" title="Add item to cart"></i>
+//</div>
+//</article>
+//<article class="product-card">
+//<div class="sku">SKU-004</div>
+//<div class="price">$4.99</div>
+//<div class="product-name action" data-id="4">A super-duper-duper-duper product. I mean, a really awesome product. </div>
+//<div class="product-image">
+//  <img src="img/product_350x250.jpg">
+//</div>
+//<div class="cart">
+//  <i class="fa-solid fa-cart-plus icon action" title="Add item to cart"></i>
+//</div>
+//</article>

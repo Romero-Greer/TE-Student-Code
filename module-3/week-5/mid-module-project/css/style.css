@@ -2,3 +2,84 @@
     style.css - this stylesheet is linked from index.html to apply styles to the products home page.
     Add all of your custom styles here.
 */
+app {
+    display: grid;
+    grid-template-columns: 300px 500px 300px;
+}
+
+body {
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+}
+
+header {
+    text-align: center;
+    height: 10px;
+}
+
+.product-card {
+    display: grid;
+
+    position: relative;   
+    width: 375px;         
+    height: 375px;        
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: auto;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .product-card .price {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .product-card .cart {
+    position: absolute;
+    bottom: 2px;
+    right: 10px;
+  }
+
+nav {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+
+}
+
+nav a[href="#home"] {
+    margin-right: 10px;
+}
+
+nav a[href="#cart"] {
+
+}
+
+nav a[href="#logout"] {
+    margin-left: auto;
+}
+
+main {
+    overflow: auto;
+}
+
+#product-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#search-box {
+    text-align: right;
+    margin-top: 35px;
+    margin-right: 5px;
+}
+
+footer {
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+}
