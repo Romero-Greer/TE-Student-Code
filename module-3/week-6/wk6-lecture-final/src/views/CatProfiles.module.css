@@ -1,0 +1,10 @@
+.card {
+    background-color: cadetblue;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.photo {
+    width: 175px;
+}
