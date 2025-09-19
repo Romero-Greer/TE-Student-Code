@@ -1,14 +1,16 @@
 import styles from './AuthorCard.module.css';
 
-export default function AuthorCard() {
+export default function AuthorCard({author}) {
   return (
     <article className={styles.authorCard}>
       <img
         className={styles.profile}
+        src={`https://teapi.netlify.app${author.image}`}
+        alt={author.name}
       />
       <section className={styles.details}>
-        <h2 className={styles.name}></h2>
-        <p className={styles.bio}></p>
+        <h2 className={styles.name}>{author.name}</h2>
+        <p className={styles.bio}>{author.about}</p>
       </section>
     </article>
   );

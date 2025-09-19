@@ -4,7 +4,8 @@ export default function MoviesView() {
 
   function handleClick(movieId) {
     const movieUpdate = movies.map ((movie) =>
-    movie.id === movieId ? {...movie, userLiked : !movie.userLiked} : movie
+    movie.id === movieId ? 
+      {...movie, userLiked: !movie.userLiked} : movie
     );
   }
 
