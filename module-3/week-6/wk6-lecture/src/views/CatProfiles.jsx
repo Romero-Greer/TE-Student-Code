@@ -17,7 +17,12 @@ export default function CatProfiles() {
 
             {/* TODO: loop through the cats array and make a div for each cat */}
             {/* TODO: assign the right class attribute to the div and photo. */}
-            {
+            { cats.map 
+            //(cat) => {
+            //    <div key={cat.id} className="card">
+                    
+            //    </div>
+            //}
                     
             }
         </>
