@@ -26,10 +26,30 @@ export default function MoviesView() {
   function handleLike(userLiked, movieId) {
     if (userLiked) {
       // unlike movie
+      MovieService.unlikeMovie(movieId)
+        .then(()=> {
+          getPageData();
+        })
+        .catch((error) => {
+          const message = error.response?.data?.message || error.message;
+          console.error(`Error unliking movies: ${message}`);
+          setNotification({ type: 'error', message: 'Failed to unlike movies.' });
+          setIsLoading(false);
+        });
+    
 
     } else {
       // like movie
-      
+      MovieService.likeMovie(movieId)
+      .then(() => {
+        getPageData();
+      })
+      .catch((error) => {
+        const message = error.response?.data?.message || error.message;
+        console.error(`Error liking movies: ${message}`);
+        setNotification({ type: 'error', message: 'Failed to like movies.' });
+        setIsLoading(false);
+      });
     }
   }
 

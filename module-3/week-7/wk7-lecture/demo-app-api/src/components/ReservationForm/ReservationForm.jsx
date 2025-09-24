@@ -27,7 +27,7 @@ export default function ReservationForm({ reservation, setReservation, onReserva
       <header>Reservation Details</header>
       <section>
         <label>Hotel:</label>
-        <select>
+        <select value = {reservation?.hotelId?? ''} onChange={ (e) => setReservation( {...reservation, hotelId: e.target.value} ) }>
           <option value="" disabled>Select a hotel</option>
           {hotels.map((hotel) => (
             <option key={hotel.id} value={hotel.id}>
@@ -38,19 +38,19 @@ export default function ReservationForm({ reservation, setReservation, onReserva
       </section>
       <section>
         <label>Full Name:</label>
-        <input type="text"/>
+        <input type="text" onChange={ (e) => setReservation( {...reservation, fullName: e.target.value} ) }/>
       </section>
       <section>
         <label>Check-in Date:</label>
-        <input type="date"/>
+        <input type="date" onChange={ (e) => setReservation( {...reservation, checkInDate: e.target.value} ) }/>
       </section>
       <section>
         <label>Check-out Date:</label>
-        <input type="date" />
+        <input type="date" onChange={ (e) => setReservation( {...reservation, checkOutDate: e.target.value} ) }/>
       </section>
       <section>
         <label>Number of Guests:</label>
-        <input type="number" />
+        <input type="number" onChange={ (e) => setReservation( {...reservation, guests: e.target.value} ) }/>
       </section>
       <button type="submit">Submit</button>
     </form>

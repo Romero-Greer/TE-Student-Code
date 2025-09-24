@@ -12,6 +12,7 @@ export default {
   },
 
   createReservation(reservation) {
+    console.log(reservation);
     return axios.post(`${API_URL}`, reservation);
   },
 

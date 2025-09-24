@@ -3,12 +3,14 @@ import AuthService from '../../services/AuthService';
 import Notification from '../../components/Notification/Notification';
 import { ViewContext } from '../../context/ViewContext';
 import axios from 'axios';
+import { UserContext } from '../../context/UserContext';
 
 import styles from './LoginView.module.css';
 
 export default function LoginView() {
   const [notification, setNotification] = useState(null);
   const { setView } = useContext(ViewContext);
+  const { setUser } = useContext(UserContext);
 
   // Setup state for the registration data
   const [username, setUsername] = useState('');
@@ -30,6 +32,7 @@ export default function LoginView() {
 
         // Use the callback to add user to state and navigate to new page
         // TODO: Call setUser from UserContext and assign user to state
+        setUser(user);
         setView('MOVIES');
       })
       .catch((error) => {

@@ -1,12 +1,16 @@
 import { useContext } from 'react';
 import { ViewContext } from '../../context/ViewContext';
 import axios from 'axios';
+import { UserContext } from '../../context/UserContext';
 
 import styles from './Nav.module.css';
 
 export default function Nav() {
   const { setView } = useContext(ViewContext);
-  const isLoggedIn = false;
+  const { user } = useContext(UserContext);
+  const isLoggedIn = (user !== null) ? true : false;
+  
+  const { setUser } = useContext(UserContext);
 
   function handleLogout() {
     // Remove auth data from local storage
@@ -17,6 +21,8 @@ export default function Nav() {
     delete axios.defaults.headers.common['Authorization'];
 
     // TODO: Set the user to null and set the view to 'MOVIES'
+    setUser(null);
+    setView('MOVIES');
   }
 
   return (
