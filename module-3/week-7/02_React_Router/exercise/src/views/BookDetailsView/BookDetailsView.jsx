@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import BookService from '../../services/BookService';
 import BookCard from '../../components/BookCard/BookCard';
+import { useParams } from 'react-router-dom';
 
 import styles from './BookDetailsView.module.css';
 
 export default function BookDetailsView() {
   const [book, setBook] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const bookId = 102230;
+  const { bookId } = useParams();
 
   function getPageData() {
     setIsLoading(true);
