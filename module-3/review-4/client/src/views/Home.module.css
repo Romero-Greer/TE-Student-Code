@@ -1,0 +1,10 @@
+.petInfo {
+    background-color: limegreen;
+    height: 200px;
+    width: 300px;
+    padding: 30px;
+    margin: 30px;
+    border-radius: 10px;
+    filter: drop-shadow(5px 5px 5px #888);
+    color: white;
+}
