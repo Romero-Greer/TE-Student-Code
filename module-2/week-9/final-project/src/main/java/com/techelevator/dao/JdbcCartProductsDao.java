@@ -1,4 +1,4 @@
-package com.techelevator.dao;
+//package com.techelevator.dao;
 
 import com.techelevator.exception.DaoException;
 import com.techelevator.model.Cart;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-@Component
+/*@Component
 public class JdbcCartProductsDao implements CartProductsDao {
     private final JdbcTemplate jdbcTemplate;
     public JdbcCartProductsDao(JdbcTemplate jdbcTemplate) {
@@ -56,7 +56,7 @@ public class JdbcCartProductsDao implements CartProductsDao {
         }
         return exists;
     }
-    /*@Override
+    *//*@Override
     public CartProducts checkCartForProduct(int cartId, int productId) {
         String sql = "SELECT * FROM cart_products WHERE cart_id = ? AND product_id = ?";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql, cartId, productId);
@@ -73,12 +73,12 @@ public class JdbcCartProductsDao implements CartProductsDao {
             return cp;
         }
         return null;
-    }*/
-   /* @Override
+    }*//*
+   *//* @Override
     public void updateCartProductQuantity(int newQuantity, int cartProductId) {
         String sql = "UPDATE cart_products SET quantity = ? WHERE cart_products_id = ?";
         jdbcTemplate.update(sql, newQuantity, cartProductId);
-    }*/
+    }*//*
     @Override
     public CartProducts updateQuantity(CartProducts cp, int newQuantity) {
         CartProducts updateCartProduct = new CartProducts();
@@ -109,26 +109,26 @@ public class JdbcCartProductsDao implements CartProductsDao {
             if (rs.next()){
                 updateCartProduct = mapRowToCart(rs);
             }
-            /*updateCartProduct.setCartProductId(cp.getCartProductId());
+            *//*updateCartProduct.setCartProductId(cp.getCartProductId());
             updateCartProduct.setUserId(cp.getUserId());
             updateCartProduct.setCartId(cp.getCartId());
             updateCartProduct.setProductId(cp.getProductId());
             updateCartProduct.setName(cp.getName());
             updateCartProduct.setPrice(cp.getPrice());
             updateCartProduct.setQuantity(updatedQuantity);
-            updateCartProduct.setSubtotal(cp.getSubtotal());*/
+            updateCartProduct.setSubtotal(cp.getSubtotal());*//*
         }
         catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
         return updateCartProduct;
     }
-    /*public CartProducts addProductToCart1(CartProducts cartProducts){
+    *//*public CartProducts addProductToCart1(CartProducts cartProducts){
         CartProducts cartProduct = null;
         Cart cart = null;
         if
-    }*/
-    /*@Override
+    }*//*
+    *//*@Override
     public CartProducts addProductToCart(CartProducts cartProduct) {
         CartProducts cartProducts = checkCartForProduct(cartProduct.getCartId(), cartProduct.getProductId());
 
@@ -153,7 +153,7 @@ public class JdbcCartProductsDao implements CartProductsDao {
             }
         }
         return cartProducts;
-    }*/
+    }*//*
     @Override
     public CartProducts addProductToCart(CartProducts cartProduct) {
         CartProducts cartProducts = null;
@@ -171,7 +171,7 @@ public class JdbcCartProductsDao implements CartProductsDao {
             if (rs.next()) {
                 cartProducts = mapRowToCart(rs);
             }
-            /*cartProducts = new CartProducts();
+            *//*cartProducts = new CartProducts();
             cartProducts.setCartProductId(cartProduct.getCartProductId());
             cartProducts.setCartId(cartProduct.getCartId());
             cartProducts.setProductId(cartProduct.getProductId());
@@ -179,13 +179,13 @@ public class JdbcCartProductsDao implements CartProductsDao {
             cartProducts.setUserId(cartProduct.getUserId());
             cartProducts.setName(cartProduct.getName());
             cartProducts.setPrice(cartProduct.getPrice());
-            cartProducts.setSubtotal(cartProduct.getSubtotal());*/
+            cartProducts.setSubtotal(cartProduct.getSubtotal());*//*
         } catch (CannotGetJdbcConnectionException e) {
             throw new DaoException("Unable to connect to server or database", e);
         }
         return cartProducts;
     }
-        @Override
+    @Override
     public Boolean removeProductFromCart(int cartId, int productId) {
         boolean removed = false;
         String sql = "DELETE FROM cart_products " +
@@ -231,4 +231,4 @@ public class JdbcCartProductsDao implements CartProductsDao {
         cartProducts.setSubtotal(rs.getBigDecimal("subtotal"));
         return cartProducts;
     }
-}
+}*/

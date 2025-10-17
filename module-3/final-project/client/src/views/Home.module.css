@@ -1,0 +1,16 @@
+.products{
+    font-style: oblique;
+    margin: 5px;
+    border-radius: 10px;
+    padding: 30px;
+    height: 200px;
+    width: 250px;
+    background-color: silver;
+    border-color: black;
+    filter: drop-shadow(5px 5px 5px black);
+}
+.addToCartButton{
+    background-color: black;
+    color: white;
+    filter: drop-shadow(3px 3px 3px purple);
+}

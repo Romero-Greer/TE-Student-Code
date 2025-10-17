@@ -9,4 +9,7 @@ public interface ProductDao {
     Product getProductByName(String productName);
     Product getProductBySku(String productSku);
     Product getProductByProductId(int productId);
+    Product addProduct(Product product);
+    Product updateProduct(Product productToUpdate);
+    Boolean deleteProduct(int productId);
 }

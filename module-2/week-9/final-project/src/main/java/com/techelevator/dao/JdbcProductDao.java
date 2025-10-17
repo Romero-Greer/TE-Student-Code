@@ -19,7 +19,7 @@ public class JdbcProductDao implements ProductDao{
     @Override
     public List<Product> getProducts() {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT * FROM products ORDER BY name";
+        String sql = "SELECT * FROM products ORDER BY product_id";
 
         try {
             SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
@@ -87,6 +87,33 @@ public class JdbcProductDao implements ProductDao{
             throw new DaoException("Unable to connect to server or database", e);
         }
         return product;
+    }
+    @Override
+    public Product addProduct(Product product) {
+        String sql = "INSERT INTO products(product_sku, name, description, price, image_name) VALUES(?, ?, ?, ?, ?) RETURNING product_id;";
+        int newProductId = jdbcTemplate.queryForObject(sql, int.class, product.getProductSku(), product.getName(), product.getDescription(), product.getPrice(), product.getImageName());
+        return getProductByProductId(newProductId);
+    }
+
+
+
+    @Override
+    public Product updateProduct(Product productToUpdate){
+    String sql = "UPDATE products SET product_sku = ?, name = ?, description = ?, price = ?, image_name = ? WHERE product_id = ?;";
+    Product updatedProduct = null;
+
+    jdbcTemplate.update(sql, productToUpdate.getProductSku(), productToUpdate.getName(), productToUpdate.getDescription(), productToUpdate.getPrice(), productToUpdate.getImageName(), productToUpdate.getProductId());
+
+    return getProductByProductId(productToUpdate.getProductId());
+    }
+
+    @Override
+    public Boolean deleteProduct(int productId){
+    String sql = "DELETE FROM products WHERE product_id = ?;";
+
+    int rowsAffected = jdbcTemplate.update(sql, productId);
+
+    return rowsAffected > 0;
     }
 
     private Product mapRowToProducts(SqlRowSet rs) {

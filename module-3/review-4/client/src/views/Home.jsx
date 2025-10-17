@@ -30,9 +30,9 @@ export default function Home() {
                     (pet) => (
                         <div key={pet.id} className={styles.petInfo}>
                             <h2>{pet.name}</h2>
-                            <p>{pet.weight} lbs</p>
-                            <p>{pet.species}</p>
-                            <p>{ String(pet.paperTrained) }</p>
+                            <p>Weight: {pet.weight} lbs</p>
+                            <p>Type: {pet.species}</p>
+                            <p>Trained: { String(pet.paperTrained) }</p>
                             <Link to={'/pet/' + pet.id}>Edit or View Details</Link>
                         </div>
                     )

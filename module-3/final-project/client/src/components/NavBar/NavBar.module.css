@@ -1,0 +1,22 @@
+.navBar{
+    display: flex;
+}
+
+.home{
+    font-size: larger;
+}
+
+.login{
+    margin-left: 5px;
+    font-size: larger;
+}
+
+.logout{
+    margin-left: 5px;
+    font-size: larger;
+}
+
+.myCart{
+    margin-left: auto;
+    font-size: larger;
+}

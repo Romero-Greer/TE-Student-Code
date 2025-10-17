@@ -10,6 +10,7 @@ export default function Adopt() {
     const [selectedPetId, setSelectedPetId] = useState(0);
     const [selectedParentId, setSelectedParentId] = useState(0);
 
+    const navigate = useNavigate();
     useEffect(
         () => loadData(), []
     )
@@ -40,8 +41,9 @@ export default function Adopt() {
 
         PetService.adopt(adoptionData).then(
             (response) => {
-                if(response.status === 200) {
+                if(response.status === 204) {
                     alert('pet adopted')
+                    navigate("/");
                 }
             }
         )

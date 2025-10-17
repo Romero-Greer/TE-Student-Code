@@ -13,9 +13,15 @@ export default function AddPet() {
         PetService.addPet(pet).then(
             (response) => {
 
-                if(response.status === 200) {
+                if(response.status === 201) {
                     alert('Pet Added!');
                     navigate('/');
+                }
+            }
+        ).catch(
+            (error)=> {
+                if(error.response){
+                    alert('Invalid Data!');
                 }
             }
         )

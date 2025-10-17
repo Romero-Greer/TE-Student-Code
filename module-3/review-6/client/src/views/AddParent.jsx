@@ -11,7 +11,7 @@ export default function AddParent() {
         evt.preventDefault();
         PetService.addParent(parent).then(
             (response) => {
-                if(response.status === 200) {
+                if(response.status === 201) {
                     alert('pawrent added!');
                     navigate('/');
                 }

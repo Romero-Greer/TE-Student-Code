@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import axios from 'axios';
+import UserProvider from './context/UserProvider';
 
 import App from './App.jsx';
 
@@ -21,7 +22,7 @@ library.add(faXmark);
 axios.defaults.baseURL = import.meta.env.VITE_REMOTE_API;
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <UserProvider>
     <App />
-  </StrictMode>,
+  </UserProvider>,
 );

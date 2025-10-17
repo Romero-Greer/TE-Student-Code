@@ -7,10 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -30,7 +27,7 @@ public class ProductController {
     }
 
     @PreAuthorize("permitAll")
-    @RequestMapping(path = "/products/name/{productName}", method = RequestMethod.GET)
+    @RequestMapping(path = "/product/name/{productName}", method = RequestMethod.GET)
     public Product getByName(@PathVariable String productName) {
         Product product = productDao.getProductByName(productName);
         if (product == null) {
@@ -41,7 +38,7 @@ public class ProductController {
     }
 
     @PreAuthorize("permitAll")
-    @RequestMapping(path = "/products/sku/{productSku}", method = RequestMethod.GET)
+    @RequestMapping(path = "/product/sku/{productSku}", method = RequestMethod.GET)
     public Product getBySku(@PathVariable String productSku) {
         Product product = productDao.getProductBySku(productSku);
         if (product == null) {
@@ -52,7 +49,7 @@ public class ProductController {
     }
 
     @PreAuthorize("permitAll")
-    @RequestMapping(path = "/products/id/{productId}", method = RequestMethod.GET)
+    @RequestMapping(path = "/product/id/{productId}", method = RequestMethod.GET)
     public Product getByProductId(@PathVariable int productId) {
         Product product = productDao.getProductByProductId(productId);
         if (product == null) {
@@ -60,5 +57,20 @@ public class ProductController {
         } else {
             return product;
         }
+    }
+    @PreAuthorize("permitAll")
+    @RequestMapping(path = "/add-product", method = RequestMethod.POST)
+    public Product addProduct(@RequestBody Product product) {
+        return productDao.addProduct(product);
+    }
+    @PreAuthorize("permitAll")
+    @RequestMapping(path = "/update-product", method = RequestMethod.PUT)
+    public Product updateProduct(@RequestBody Product product){
+        return productDao.updateProduct(product);
+    }
+    @PreAuthorize("permitAll")
+    @RequestMapping(path = "/delete-product/{productId}", method = RequestMethod.DELETE)
+    public Boolean deleteProduct(@PathVariable int productId){
+        return productDao.deleteProduct(productId);
     }
 }

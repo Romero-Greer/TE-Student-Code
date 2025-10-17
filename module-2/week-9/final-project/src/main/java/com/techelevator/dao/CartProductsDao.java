@@ -5,6 +5,7 @@ import com.techelevator.model.CartProducts;
 
 import java.util.List;
 
+/*
 public interface CartProductsDao {
     List<CartProducts> getCartProductsByUserId(int userId);
     //CartProducts checkCartForProduct(int cartId, int productId);
@@ -16,3 +17,4 @@ public interface CartProductsDao {
     Boolean removeProductFromCart(int cartId, int productId);
     Boolean clearCart(int cartId);
 }
+*/

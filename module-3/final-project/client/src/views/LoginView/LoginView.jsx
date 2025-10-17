@@ -25,7 +25,11 @@ export default function LoginView() {
     AuthService.login(userData)
       .then((response) => {
         // Retrieve the user and token from response
-        const user = response.data.user;
+        const user = {
+        userId: response.data.user.id,
+        username: response.data.user.username,
+        role: response.data.user.role
+      };
         const token = response.data.token;
 
         // Add user and token to local storage for later retrieval
@@ -37,6 +41,7 @@ export default function LoginView() {
 
         // Set auth context
         setUser(user);
+        //console.log('logged in user object: ', user);
 
         // Redirect to home view
         navigate('/');

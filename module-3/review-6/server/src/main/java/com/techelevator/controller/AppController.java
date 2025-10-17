@@ -4,7 +4,9 @@ import com.techelevator.dao.PetDAO;
 import com.techelevator.model.AdoptionDTO;
 import com.techelevator.model.Parent;
 import com.techelevator.model.Pet;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,8 +35,9 @@ public class AppController {
         return petDAO.updatePet(pet);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @RequestMapping(path="/add-pet", method = RequestMethod.POST)
-    public Pet addPet(@RequestBody Pet pet) {
+    public Pet addPet(@RequestBody @Valid Pet pet) {
         return petDAO.savePet(pet);
     }
 
@@ -49,11 +52,13 @@ public class AppController {
         return petDAO.getParent(id);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @RequestMapping(path="/add-parent", method=RequestMethod.POST)
     public Parent addParent(@RequestBody Parent parent) {
         return petDAO.addParent(parent);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @RequestMapping(path="/adopt", method=RequestMethod.PUT)
     public void adopt(@RequestBody AdoptionDTO adoptionDTO) {
         petDAO.link(adoptionDTO.getParentId(), adoptionDTO.getPetId());

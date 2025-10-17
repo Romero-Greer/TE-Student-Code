@@ -63,7 +63,7 @@ public class Product {
     public void setImageName(String imageName) {
         this.imageName = imageName;
     }
-    @Override
+    /*@Override
     public String toString() {
         return "Product{" +
                 "productId = " + productId +
@@ -73,5 +73,5 @@ public class Product {
                 ", price = " + price +
                 ", imageName = " + imageName +
                 "}";
-    }
+    }*/
 }

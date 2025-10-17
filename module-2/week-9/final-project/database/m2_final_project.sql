@@ -35,20 +35,18 @@ CONSTRAINT PK_product PRIMARY KEY (product_id)
 
 CREATE TABLE cart (
 cart_id SERIAL,
-user_id int NOT NULL UNIQUE,
+user_id int UNIQUE,
 CONSTRAINT PK_cart_id PRIMARY KEY(cart_id),
-CONSTRAINT FK_cart_user FOREIGN KEY(user_id) REFERENCES users (user_id)
+CONSTRAINT FK_cart_users FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
 
 CREATE TABLE cart_products (
-cart_products_id SERIAL,
 cart_id int NOT NULL,
 product_id int NOT NULL,
 quantity int,
-CONSTRAINT PK_cart_products PRIMARY KEY(cart_products_id),
-CONSTRAINT FK_cart_products_cart FOREIGN KEY(cart_id) REFERENCES cart(cart_id),
-CONSTRAINT FK_cart_products_products FOREIGN KEY(product_id) REFERENCES products(product_id),
-CONSTRAINT UQ_cart_user_product UNIQUE (cart_id, product_id)
+CONSTRAINT PK_cart_products PRIMARY KEY(cart_id, product_id),
+CONSTRAINT FK_cart FOREIGN KEY(cart_id) REFERENCES cart(cart_id),
+CONSTRAINT FK_products FOREIGN KEY(product_id) REFERENCES products(product_id)
 );
 
 -- *************************************************************************************************

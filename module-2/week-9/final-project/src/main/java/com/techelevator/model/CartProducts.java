@@ -3,23 +3,23 @@ package com.techelevator.model;
 import java.math.BigDecimal;
 
 public class CartProducts {
-    private int cartProductId;
-    private int userId;
-    private int cartId;
+    //private int cartProductId;
     //private int userId;
+    private int cartId;
+    private int userId;
     private int productId;
     private int quantity;
-    private String name;
+/*    private String name;
     private BigDecimal price;
-    private BigDecimal subtotal;
+    private BigDecimal subtotal;*/
     public CartProducts() {}
-    public CartProducts(int userId, int cartId, int productId, int quantity) {
-        this.userId = userId;
+    public CartProducts(int cartId, int userId, int productId, int quantity) {
         this.cartId = cartId;
+        this.userId = userId;
         this.productId = productId;
         this.quantity = quantity;
     }
-    public CartProducts(int cartProductId, int userId, int cartId, int productId, int quantity, String name, BigDecimal price, BigDecimal subtotal){
+    /*public CartProducts(int cartProductId, int userId, int cartId, int productId, int quantity, String name, BigDecimal price, BigDecimal subtotal){
         this.cartProductId = cartProductId;
         this.userId = userId;
         this.cartId = cartId;
@@ -29,9 +29,9 @@ public class CartProducts {
         this.name = name;
         this.price = price;
         this.subtotal = subtotal;
-    }
+    }*/
 
-    public int getCartProductId() {
+   /* public int getCartProductId() {
         return cartProductId;
     }
 
@@ -45,7 +45,7 @@ public class CartProducts {
 
     public void setUserId(int userId) {
         this.userId = userId;
-    }
+    }*/
 
     public int getCartId() {
         return cartId;
@@ -55,13 +55,13 @@ public class CartProducts {
         this.cartId = cartId;
     }
 
-    /*public int getUserId() {
+    public int getUserId() {
         return userId;
     }
 
     public void setUserId(int userId) {
         this.userId = userId;
-    }*/
+    }
 
     public int getProductId() {
         return productId;
@@ -79,7 +79,7 @@ public class CartProducts {
         this.quantity = quantity;
     }
 
-    public String getName() {
+   /* public String getName() {
         return name;
     }
 
@@ -112,5 +112,5 @@ public class CartProducts {
                 " name = " + name +
                 " price = " + price +
                 " subtotal = " + subtotal;
-    }
+    }*/
 }

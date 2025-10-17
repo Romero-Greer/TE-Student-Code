@@ -1,7 +1,7 @@
 package com.techelevator.controller;
 
 import com.techelevator.dao.CartDao;
-import com.techelevator.dao.CartProductsDao;
+//import com.techelevator.dao.CartProductsDao;
 import com.techelevator.model.Cart;
 import com.techelevator.model.CartProducts;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -13,16 +13,25 @@ import java.util.List;
 @RequestMapping("/cart-products")
 @PreAuthorize("isAuthenticated()")
 public class CartProductsController {
-    private CartProductsDao cartProductsDao;
+    //private CartProductsDao cartProductsDao;
     private CartDao cartDao;
-    public CartProductsController(CartProductsDao cartProductsDao, CartDao cartDao) {
-        this.cartProductsDao = cartProductsDao;
+    public CartProductsController(/*CartProductsDao cartProductsDao, */CartDao cartDao) {
+        //this.cartProductsDao = cartProductsDao;
         this.cartDao = cartDao;
     }
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    @RequestMapping(path = "/user/{userId}", method = RequestMethod.GET)
-    public List<CartProducts> get(@PathVariable int userId) {
-        return cartProductsDao.getCartProductsByUserId(userId);
+    @PreAuthorize("permitAll")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @RequestMapping(path = "/carts-users", method = RequestMethod.GET)
+    public List<Cart> getCartsWithUsers() {
+        //return cartProductsDao.getCartProductsByUserId(userId);
+        return cartDao.getCartsWithUsers();
+    }
+    @PreAuthorize("permitAll")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @RequestMapping(path = "/carts-products", method = RequestMethod.GET)
+    public List<CartProducts> getCartsWithProducts() {
+        //return cartProductsDao.getCartProductsByUserId(userId);
+        return cartDao.getCartsWithProducts();
     }
     /*@PreAuthorize("permitAll")
     @RequestMapping(path = "", method = RequestMethod.POST)
@@ -37,10 +46,31 @@ public class CartProductsController {
         }
         return cartProductsDao.addProductToCart(cartProduct);
     }*/
+    @PreAuthorize("permitAll")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @RequestMapping(path = "/cart-products/{cartId}", method = RequestMethod.GET)
+    public CartProducts getCartProductsByCartId(@PathVariable int cartId) {
+        return cartDao.getCartProductsByCartId(cartId);
+    }
+
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    @RequestMapping(path = "", method = RequestMethod.POST)
+    @RequestMapping(path = "/cart-user/{userId}", method = RequestMethod.GET)
+    public Cart getCartByUserId(@PathVariable int userId) {
+        return cartDao.getCartByUserId(userId);
+    }
+    @PreAuthorize("permitAll")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @RequestMapping(path = "/add-products", method = RequestMethod.POST)
     public CartProducts add(@RequestBody CartProducts cartProduct){
-        Cart cart = new Cart();
+        /*Cart existingCart = cartDao.getCartByUserId(cartProduct.g)
+        Boolean cartExists = cartDao.doesCartExist(cartProduct);
+        if (!cartExists) {
+            cartDao.createCart(cartProduct);
+        }*/
+
+        //cartDao.doesCartExist()
+        return cartDao.addProductToCart(cartProduct);
+        /*Cart cart = new Cart();
         cart.setUserId(cartProduct.getUserId());
 
         if (!cartDao.doesCartExist(cart)) {
@@ -54,17 +84,20 @@ public class CartProductsController {
             return cartProductsDao.updateQuantity(cartProduct, cartProduct.getQuantity());
         } else {
             return cartProductsDao.addProductToCart(cartProduct);
-        }
+        }*/
     }
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    @RequestMapping(path = "/{cartId}/delete-product/{productId}", method = RequestMethod.DELETE)
-    public Boolean delete(@PathVariable int cartId, @PathVariable int productId) {
-        return cartProductsDao.removeProductFromCart(cartId, productId);
+    @PreAuthorize("permitAll")
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    //@RequestMapping(path = "/{cartId}/delete-product/{productId}", method = RequestMethod.DELETE)
+    @RequestMapping(path = "/delete-cartProduct/{cartId}/{productId}", method = RequestMethod.DELETE)
+    public Boolean deleteProductFromCart(@PathVariable int cartId, @PathVariable int productId) {
+        return cartDao.removeProductFromCart(cartId, productId);
     }
+    @PreAuthorize("permitAll")
 
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    @RequestMapping(path = "/clear/{cartId}", method = RequestMethod.DELETE)
-    public Boolean clear(@PathVariable int cartId) {
-        return cartProductsDao.clearCart(cartId);
+    //@PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @RequestMapping(path = "/clear-cart/{cartId}", method = RequestMethod.DELETE)
+    public Boolean clearCart(@PathVariable int cartId) {
+        return cartDao.clearCart(cartId);
     }
 }

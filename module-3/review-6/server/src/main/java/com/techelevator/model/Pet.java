@@ -1,9 +1,12 @@
 package com.techelevator.model;
 
+import jakarta.validation.constraints.Max;
+
 public class Pet {
 
     private int id;
     private String name;
+    @Max(100)
     private int weight;
     private String species;
     private boolean paperTrained;

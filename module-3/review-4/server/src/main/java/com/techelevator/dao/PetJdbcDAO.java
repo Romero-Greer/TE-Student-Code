@@ -3,6 +3,7 @@ package com.techelevator.dao;
 import com.techelevator.model.Parent;
 import com.techelevator.model.Pet;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.SqlArrayValue;
 import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Component;
 
@@ -94,19 +95,51 @@ public class PetJdbcDAO implements PetDAO {
         return getPet(petToUpdate.getId());
     }
 
+    public Parent mapRowToParent(SqlRowSet results) {
+        Parent parent = new Parent();
+        parent.setId(results.getInt("id"));
+        parent.setName(results.getString("name"));
+
+        return parent;
+    }
+
     @Override
     public List<Parent> getParents() {
-        return null;
+
+        List<Parent> parents = new ArrayList<>();
+        String sql = "SELECT * FROM parent;";
+
+        SqlRowSet results = template.queryForRowSet(sql);
+
+        while (results.next()) {
+            Parent parent = mapRowToParent(results);
+            parents.add(parent);
+        }
+        return parents;
     }
 
     @Override
     public Parent getParent(int parentId) {
-        return null;
+
+        String sql = "SELECT * FROM parent WHERE id = ?";
+        Parent parent = null;
+
+        SqlRowSet results = template.queryForRowSet(sql, parentId);
+
+        if (results.next()) {
+            parent = mapRowToParent(results);
+        }
+        return parent;
     }
 
     @Override
     public Parent addParent(Parent parent) {
-        return null;
+
+        String sql = "INSERT INTO parent(name) VALUES(?) returning id";
+
+        int newParentId = template.queryForObject(sql, int.class, parent.getName());
+
+        return getParent(newParentId);
     }
 
     @Override

@@ -3,6 +3,11 @@ import NavBar from './components/NavBar/NavBar';
 import LoginView from './views/LoginView/LoginView';
 import LogoutView from './views/LogoutView';
 import RegisterView from './views/RegisterView/RegisterView';
+import Home from './views/Home';
+import ProductDetails from './views/ProductDetail';
+import AddProducts from './views/AddProduct';
+import CartDetails from './views/CartDetails';
+import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
 
@@ -15,6 +20,10 @@ export default function App() {
             <Route path="/login" element={<LoginView />} />
             <Route path="/logout" element={<LogoutView />} />
             <Route path="/register" element={<RegisterView />} />
+            <Route path='/' element={<Home />} />
+            <Route path='/product/:id' element={<ProductDetails />} />
+            <Route path='/add' element={<ProtectedRoute><AddProducts /></ProtectedRoute>} />
+            <Route path='/cart/:id' element={<ProtectedRoute><CartDetails /></ProtectedRoute>} />
           </Routes>
         </main>
       </BrowserRouter>
