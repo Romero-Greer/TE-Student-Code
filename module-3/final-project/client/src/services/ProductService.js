@@ -4,16 +4,15 @@ export default{
     getAllProducts() {
         return axios.get('/products');
     },
+    getProductById({id}) {
+        return axios.get('/product/id/' + id);
+    },
 
     addProductToCart(cartProductsObject) {
         return axios.post('/cart-products/add-products', cartProductsObject);
     },
 
-    getProductById(id){
-        return axios.get('/product/' + id);
-    },
-
-    getCartByUserId(id) {
+    getCartByUserId({id}) {
         return axios.get('/cart-products/cart-user/' + id);
     },
 

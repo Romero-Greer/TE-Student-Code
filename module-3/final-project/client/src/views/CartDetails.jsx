@@ -18,11 +18,10 @@ export default function CartDetails() {
     }, [user]
         
     )
-    //How do i fix the id in the url to not be /:id and actually show the cartId. I feel like this is simple.
 
-    function getCart(id) { 
+    function getCart() { 
 
-        ProductService.getCartByUserId(user.userId).then(
+        ProductService.getCartByUserId({id}).then(
             (response) => {
                 const cartId = response.data.cartId;
                 setCartId(cartId);
@@ -72,14 +71,15 @@ export default function CartDetails() {
 
     return(
         <>
+            
             <h1>Time To Check Out {user.username}!</h1>
             {
                 cartProduct.map(
                     (cartItem, index) => (
                         <div key={index} /*className={styles.cartItems}*/>
                             <h2>{cartItem.name}</h2>
-                            <p>{cartItem.price}</p>
-                            <p>{cartItem.quantity}</p>
+                            <p>${cartItem.price}</p>
+                            <p>Quantity: {cartItem.quantity}</p>
                             <button type="submit" /*className={styles.removeProductButton}*/ onClick={()=>removeProductFromCart(cartItem)}>Remove Product</button>
                         </div>
                     )

@@ -53,17 +53,19 @@ export default function Home() {
             }
         )
     }
-
+    //<p>{product.description}</p>   just in case i change my mind
     return (
         <>
             <h1>Welcome to our Galaxy Store</h1>
+            <div className={styles.productCards}>
 
             {
                 products.map(
                     (product) => (
                         <div key={product.productId} className = {styles.products}>
                             <h2>{product.name}</h2>
-                            <p>{product.description}</p>
+                            <img src={product.imageName} alt="If there was an image, you would think it's really cool... Just trust me and buy it" />
+                            
                             <p>${product.price}</p>
                             <Link to={'/product/' + product.productId}>View or Edit Product Details</Link>
                             <br /> <br />
@@ -73,6 +75,8 @@ export default function Home() {
                 
                 )
             }
+            </div>
+        
         </>
     )
 }

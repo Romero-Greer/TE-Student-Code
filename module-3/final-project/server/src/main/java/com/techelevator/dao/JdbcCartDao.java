@@ -211,10 +211,10 @@ public class JdbcCartDao implements CartDao{
     @Override
     public List<CartProducts> clearCart(int cartId) {
         String cartProductsSql = "DELETE FROM cart_products WHERE cart_id = ?;";
-        String cartSql = "DELETE FROM cart WHERE cart_id = ?;";
+        //String cartSql = "DELETE FROM cart WHERE cart_id = ?;";
 
         int cartProductsRowsAffected = jdbcTemplate.update(cartProductsSql, cartId);
-        int cartRowsAffected = jdbcTemplate.update(cartSql, cartId);
+        //int cartRowsAffected = jdbcTemplate.update(cartSql, cartId);
         //return (cartProductsRowsAffected > 0 && cartRowsAffected > 0);
         return getCartDetails(cartId);
     }

@@ -1,0 +1,26 @@
+.productCard{
+    color: black;
+    background-color: silver;
+    height: 225px;
+    width: 300px;
+    padding: 10px;
+    filter: drop-shadow(5px 5px 5px black);
+    border-radius: 10px;
+    
+    
+}
+
+.imageName{
+    display: flex;
+    justify-content: center;
+}
+
+.price{
+    display: flex;
+    justify-content: center;
+}
+
+.description{
+    display: flex;
+    justify-content: center;
+}
