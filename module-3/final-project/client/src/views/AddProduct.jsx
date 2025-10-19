@@ -17,7 +17,8 @@ export default function AddProducts() {
             (response) => {
                 console.log("Submitting product:", product);
                 if(response.status === 200) {
-                    alert('Product added!')
+                    alert('Product added!');
+                    navigate('/');
                 }
             }
         ).catch(
@@ -32,7 +33,6 @@ export default function AddProducts() {
 
     return(
         <>
-            { JSON.stringify(product) }
             <h1>Add Product Form</h1>
             <form onSubmit={submitForm}>
                 SKU#: <input type="text" onChange={ (e) => setProduct( {...product, productSku: e.target.value} ) } /> <br/><br/>

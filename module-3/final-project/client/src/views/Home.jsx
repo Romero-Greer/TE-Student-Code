@@ -57,7 +57,11 @@ export default function Home() {
     //<p>{product.description}</p>   just in case i change my mind
     return (
         <>
-            <h1>Welcome to our Galaxy Store</h1>
+            <div className={styles.viewAllCarts}>
+                {user && user.role === 'ROLE_ADMIN' && (<Link to={'/get-carts'}>View All Carts</Link>)}
+            </div>
+            <h1>Welcome to our Galaxy Store</h1>   
+
             <div className={styles.productCards}>
 
             {
@@ -71,8 +75,6 @@ export default function Home() {
                             <Link to={'/product/' + product.productId}>View Product Details</Link>
                             <br /> <br />
                             <button type="submit" className={styles.addToCartButton} onClick={() => addToCart(product)}>Add To Cart</button>
-                            {/*<button type="submit" onClick={() => updateProduct(product)}>Edit</button>
-                               <button type="submit" onClick={() => deleteProduct({id})}>Delete This Product</button>*/}
                         </div>
                     )
                 

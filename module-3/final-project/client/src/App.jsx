@@ -9,6 +9,7 @@ import AddProducts from './views/AddProduct';
 import CartDetails from './views/CartDetails';
 import ProtectedRoute from './components/ProtectedRoute';
 import AddProduct from './views/AddProduct';
+import AllCarts from './views/AllCarts';
 
 export default function App() {
 
@@ -22,10 +23,11 @@ export default function App() {
             <Route path="/logout" element={<LogoutView />} />
             <Route path="/register" element={<RegisterView />} />
             <Route path='/' element={<Home />} />
-            <Route path='/product/:id' element={<ProductDetails />} />
+            <Route path='/product/:id' element={<ProtectedRoute><ProductDetails/></ProtectedRoute>} />
             <Route path='/add' element={<ProtectedRoute><AddProducts /></ProtectedRoute>} />
-            <Route path='/cart/:id' element={<ProtectedRoute><CartDetails /></ProtectedRoute>} />
+            <Route path='/cart/:id' element={<ProtectedRoute><CartDetails/></ProtectedRoute>} />
             <Route path='/add-product' element={<ProtectedRoute><AddProduct/></ProtectedRoute>} />
+            <Route path='/get-carts' element={<ProtectedRoute><AllCarts/></ProtectedRoute>} />
           </Routes>
         </main>
       </BrowserRouter>

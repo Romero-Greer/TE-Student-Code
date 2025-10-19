@@ -39,5 +39,9 @@ export default{
 
     deleteProduct({id}) {
         return axios.delete('/delete-product/' + id);
+    },
+
+    getAllCarts() {
+        return axios.get('/cart-products/carts-products');
     }
 }

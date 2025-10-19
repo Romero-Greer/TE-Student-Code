@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom"
 import ProductService from "../services/ProductService";
-import { useState, useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import styles from "./ProductDetails.module.css";
-import { use } from "react";
+import { UserContext } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
 
 
@@ -12,6 +12,7 @@ export default function ProductDetails() {
     const {id} = useParams();
     const [product, setProduct] = useState([]);
     const navigate = useNavigate();
+    const {user} = useContext(UserContext);
 
     useEffect(
         () => getProduct(),
@@ -63,14 +64,17 @@ export default function ProductDetails() {
                 <img className= {styles.img} src={product.imageName} alt="Bet you thought there would be an image here lol... Seriously just buy it" />
                 <p className={styles.price}>${product.price}</p>
                 <p className={styles.description}>{product.description}</p>
-                <p className={styles.productSku}>sku#{product.productSku}</p>
+                <p className={styles.productSku}>sku# {product.productSku}</p>
                 <br />
+                {user.role === 'ROLE_ADMIN' && (
                 <button type="submit" onClick={() => deleteProduct({id})}>Delete This Product</button>
+                )}
         </div>
         <br />
         <br />
         <br />
         <div>
+            {user.role === 'ROLE_ADMIN' && (
         <form onSubmit = {updateProduct}>
             <br />
             <h2>Edit Product Details</h2>
@@ -86,6 +90,7 @@ export default function ProductDetails() {
             <button type="submit">Update</button>
 
         </form>
+            )}
         </div>
     </>
     )

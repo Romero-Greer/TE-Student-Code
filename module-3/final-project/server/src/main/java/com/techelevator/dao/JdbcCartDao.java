@@ -28,6 +28,17 @@ public class JdbcCartDao implements CartDao{
         cartProducts.setCartId(rs.getInt("cart_id"));
         cartProducts.setUserId(rs.getInt("user_id"));
         cartProducts.setProductId(rs.getInt("product_id"));
+        //cartProducts.setName(rs.getString("name"));
+        cartProducts.setQuantity(rs.getInt("quantity"));
+        return cartProducts;
+    }
+    private CartProducts mapListOfCartsToRow(SqlRowSet rs) {
+        CartProducts cartProducts = new CartProducts();
+        cartProducts.setCartId(rs.getInt("cart_id"));
+        cartProducts.setUserId(rs.getInt("user_id"));
+        cartProducts.setUsername(rs.getString("username"));
+        cartProducts.setProductId(rs.getInt("product_id"));
+        cartProducts.setName(rs.getString("name"));
         cartProducts.setQuantity(rs.getInt("quantity"));
         return cartProducts;
     }
@@ -58,13 +69,16 @@ public class JdbcCartDao implements CartDao{
     @Override
     public List<CartProducts> getCartsWithProducts(){
         List<CartProducts> cartProducts = new ArrayList<>();
-        String sql = "SELECT cart_products.cart_id, user_id, product_id, quantity FROM cart_products " +
+        String sql = "SELECT cart_products.cart_id, cart.user_id, username, cart_products.product_id, products.name, quantity " +
+                "FROM cart_products " +
                 "JOIN cart ON cart.cart_id = cart_products.cart_id " +
-                "ORDER BY cart_products.cart_id;";
+                "JOIN products ON products.product_id = cart_products.product_id " +
+                "JOIN users ON users.user_id = cart.user_id " +
+                "ORDER BY cart_products.cart_id ASC, cart_products.product_id ASC;";
         SqlRowSet results = jdbcTemplate.queryForRowSet(sql);
 
         while (results.next()){
-            CartProducts cartProduct = mapCartProductsToRow(results);
+            CartProducts cartProduct = mapListOfCartsToRow(results);
             cartProducts.add(cartProduct);
         }
         return cartProducts;

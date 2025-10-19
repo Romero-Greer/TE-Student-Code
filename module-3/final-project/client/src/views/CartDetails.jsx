@@ -72,8 +72,11 @@ export default function CartDetails() {
 
     return(
         <>
-            
-            <h1>Time To Check Out {user.username}!</h1>
+               {cartProduct.length === 0 ? (
+                    <h1>WHY IS THE CART EMPTY?! START SHOPPING!!!</h1>
+                ) : (
+                    <h1>Time To Check Out {user.username}!</h1>
+                )}
             {
                 cartProduct.map(
                     (cartItem, index) => (

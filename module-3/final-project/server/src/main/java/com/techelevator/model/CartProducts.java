@@ -12,9 +12,10 @@ public class CartProducts {
     private String name;
     private BigDecimal price;
     private String imageName;
+    private String username;
     //private BigDecimal subtotal;
     public CartProducts() {}
-    public CartProducts(int cartId, int userId, int productId, int quantity, String name, BigDecimal price, String imageName) {
+    public CartProducts(int cartId, int userId, int productId, int quantity, String name, BigDecimal price, String imageName, String username) {
         this.cartId = cartId;
         this.userId = userId;
         this.productId = productId;
@@ -22,6 +23,7 @@ public class CartProducts {
         this.name = name;
         this.price = price;
         this.imageName = imageName;
+        this.username = username;
     }
     /*public CartProducts(int cartProductId, int userId, int cartId, int productId, int quantity, String name, BigDecimal price, BigDecimal subtotal){
         this.cartProductId = cartProductId;
@@ -107,6 +109,13 @@ public class CartProducts {
         this.price = price;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
     /*
     public BigDecimal getSubtotal() {
         return subtotal;
