@@ -26,5 +26,18 @@ export default{
 
     clearCart(id) {
         return axios.delete('cart-products/clear-cart/' + id);
+    },
+
+    //ADMIN calls
+    addProduct(productObject){
+        return axios.post('/add-product', productObject);
+    },
+
+    updateProduct(productObject){
+        return axios.put('update-product', productObject);
+    },
+
+    deleteProduct({id}) {
+        return axios.delete('/delete-product/' + id);
     }
 }

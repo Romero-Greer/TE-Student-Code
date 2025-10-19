@@ -8,6 +8,7 @@ import ProductDetails from './views/ProductDetail';
 import AddProducts from './views/AddProduct';
 import CartDetails from './views/CartDetails';
 import ProtectedRoute from './components/ProtectedRoute';
+import AddProduct from './views/AddProduct';
 
 export default function App() {
 
@@ -24,6 +25,7 @@ export default function App() {
             <Route path='/product/:id' element={<ProductDetails />} />
             <Route path='/add' element={<ProtectedRoute><AddProducts /></ProtectedRoute>} />
             <Route path='/cart/:id' element={<ProtectedRoute><CartDetails /></ProtectedRoute>} />
+            <Route path='/add-product' element={<ProtectedRoute><AddProduct/></ProtectedRoute>} />
           </Routes>
         </main>
       </BrowserRouter>

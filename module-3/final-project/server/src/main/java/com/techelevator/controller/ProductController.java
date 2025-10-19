@@ -59,19 +59,21 @@ public class ProductController {
             return product;
         }
     }
-    @PreAuthorize("permitAll")
+
+
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @RequestMapping(path = "/add-product", method = RequestMethod.POST)
     public Product addProduct(@RequestBody Product product) {
         return productDao.addProduct(product);
     }
-    @PreAuthorize("permitAll")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @RequestMapping(path = "/update-product", method = RequestMethod.PUT)
     public Product updateProduct(@RequestBody Product product){
         return productDao.updateProduct(product);
     }
-    @PreAuthorize("permitAll")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     @RequestMapping(path = "/delete-product/{productId}", method = RequestMethod.DELETE)
-    public Boolean deleteProduct(@PathVariable int productId){
+    public List<Product> deleteProduct(@PathVariable int productId){
         return productDao.deleteProduct(productId);
     }
 }

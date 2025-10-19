@@ -28,7 +28,7 @@ export default function LoginView() {
         const user = {
         userId: response.data.user.id,
         username: response.data.user.username,
-        role: response.data.user.role
+        role: response.data.user.authorities[0].name
       };
         const token = response.data.token;
 
@@ -39,9 +39,11 @@ export default function LoginView() {
         // Set token to Axios requests
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
+        //console.log('Login response data:', response.data.user);
+
         // Set auth context
         setUser(user);
-        //console.log('logged in user object: ', user);
+        
 
         // Redirect to home view
         navigate('/');
@@ -51,7 +53,10 @@ export default function LoginView() {
         setNotification({ type: 'error', message });
         console.log('Login error:', error);
       });
+    
   }
+
+  
 
   return (
     <>

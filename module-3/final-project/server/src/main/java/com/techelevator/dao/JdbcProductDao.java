@@ -108,12 +108,13 @@ public class JdbcProductDao implements ProductDao{
     }
 
     @Override
-    public Boolean deleteProduct(int productId){
+    public List<Product> deleteProduct(int productId){
         String sql = "DELETE FROM products WHERE product_id = ?;";
 
         int rowsAffected = jdbcTemplate.update(sql, productId);
 
-        return rowsAffected > 0;
+        //return rowsAffected > 0;
+        return getProducts();
     }
 
     private Product mapRowToProducts(SqlRowSet rs) {

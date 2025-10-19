@@ -3,6 +3,7 @@ import ProductService from "../services/ProductService";
 import { useState, useEffect } from "react";
 import styles from "./ProductDetails.module.css";
 import { use } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 export default function ProductDetails() {
@@ -10,6 +11,7 @@ export default function ProductDetails() {
 
     const {id} = useParams();
     const [product, setProduct] = useState([]);
+    const navigate = useNavigate();
 
     useEffect(
         () => getProduct(),
@@ -25,18 +27,66 @@ export default function ProductDetails() {
             } 
         )
     }
-        
+
+    function deleteProduct(){
+        ProductService.deleteProduct({id}).then(
+            (response) => {
+                if(response.status === 200) {
+                    alert('Product Deleted!');
+                    setProduct(response.data);
+                    navigate('/');
+                }
+            }
+        )
+    }
+
+    function updateProduct(evt){
+        evt.preventDefault();
+
+        ProductService.updateProduct(product).then(
+            (response) => {
+                if(response.status === 200) {
+                    alert('Product Updated');
+                    setProduct(response.data);
+                    navigate('/');
+                }
+            }
+        )
+    }
+        //<button type="submit" onClick={() => updateProduct(product)}>Edit</button>
+        //<button type="submit" onClick={() => deleteProduct({id})}>Delete This Product</button>
     return (
     <> 
         <h1>Product Details for: {product.name}</h1>
 
         <div className={styles.productCard}>
                 <img className= {styles.img} src={product.imageName} alt="Bet you thought there would be an image here lol... Seriously just buy it" />
-                <p className={styles.price}>{product.price}</p>
+                <p className={styles.price}>${product.price}</p>
                 <p className={styles.description}>{product.description}</p>
-                <p className={styles.productSku}>{product.productSku}</p>
+                <p className={styles.productSku}>sku#{product.productSku}</p>
+                <br />
+                <button type="submit" onClick={() => deleteProduct({id})}>Delete This Product</button>
         </div>
-        
+        <br />
+        <br />
+        <br />
+        <div>
+        <form onSubmit = {updateProduct}>
+            <br />
+            <h2>Edit Product Details</h2>
+
+            SKU#: <input type="text" 
+            value={ product?.productSku?? '' }
+            onChange={ (e) => setProduct( {...product, productSku: e.target.value} ) } /> <br /><br />
+            Product Name: <input type="text" value={ product?.name?? ''} onChange={ (e) => setProduct( {...product, name: e.target.value} ) } /> <br/><br/> 
+            Description: <input type="text" value= {product?.description?? ''} onChange={ (e) => setProduct( {...product, description: e.target.value} ) } /> <br/><br/>
+            Price: <input type="number" step= "0.01" value= {product?.price?? ''} onChange={ (e) => setProduct( {...product, price: parseFloat(e.target.value)} ) } /> <br/><br/>
+            Image URL: <input type="text" value={product?.imageName?? ''} onChange={ (e) => setProduct( {...product, imageName: e.target.value} ) } /> <br/><br/>
+
+            <button type="submit">Update</button>
+
+        </form>
+        </div>
     </>
     )
 }

@@ -1,0 +1,38 @@
+.cartItems{
+    font-style: oblique;
+    margin: 5px;
+    border-radius: 10px;
+    padding: 30px;
+    height: 250px;
+    width: 275px;
+    background-color: silver;
+    border-color: black;
+    filter: drop-shadow(5px 5px 5px black);
+}
+
+.name{
+    display: flex;
+    justify-content: center;
+}
+
+.img{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.price{
+    display: flex;
+    justify-content: center;
+    font: bolder;
+}
+
+.quantity{
+    display: flex;
+    justify-content: center;
+}
+
+.removeProductButton{
+    border-radius: 5px;
+    background-color: lightsteelblue;
+}

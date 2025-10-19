@@ -2,6 +2,7 @@ import ProductService from "../services/ProductService";
 import { useParams } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import { UserContext } from "../context/UserContext";
+import styles from "./CartDetails.module.css";
 
 export default function CartDetails() {
 
@@ -76,11 +77,15 @@ export default function CartDetails() {
             {
                 cartProduct.map(
                     (cartItem, index) => (
-                        <div key={index} /*className={styles.cartItems}*/>
-                            <h2>{cartItem.name}</h2>
-                            <p>${cartItem.price}</p>
-                            <p>Quantity: {cartItem.quantity}</p>
-                            <button type="submit" /*className={styles.removeProductButton}*/ onClick={()=>removeProductFromCart(cartItem)}>Remove Product</button>
+                        <div key={index} className={styles.cartItems}>
+                            <h2 className={styles.name}>{cartItem.name}</h2>
+                            <img className= {styles.img} src={cartItem.imageName} alt=" Still no image" />
+                            <br />
+                            <p className={styles.price}>${cartItem.price}</p>
+                            <br />
+                            <p className={styles.quantity}>Quantity: {cartItem.quantity}</p>
+                            <br />
+                            <button type="submit" className={styles.removeProductButton} onClick={()=>removeProductFromCart(cartItem)}>Remove Product</button>
                         </div>
                     )
                 )

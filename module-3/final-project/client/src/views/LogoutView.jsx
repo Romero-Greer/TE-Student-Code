@@ -20,5 +20,5 @@ export default function LogoutView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <Navigate to="/login" />;
+  return <Navigate to="/" />;
 }

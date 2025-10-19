@@ -11,5 +11,5 @@ public interface ProductDao {
     Product getProductByProductId(int productId);
     Product addProduct(Product product);
     Product updateProduct(Product productToUpdate);
-    Boolean deleteProduct(int productId);
+    List<Product> deleteProduct(int productId);
 }

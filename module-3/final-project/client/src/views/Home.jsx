@@ -53,6 +53,7 @@ export default function Home() {
             }
         )
     }
+    
     //<p>{product.description}</p>   just in case i change my mind
     return (
         <>
@@ -67,9 +68,11 @@ export default function Home() {
                             <img src={product.imageName} alt="If there was an image, you would think it's really cool... Just trust me and buy it" />
                             
                             <p>${product.price}</p>
-                            <Link to={'/product/' + product.productId}>View or Edit Product Details</Link>
+                            <Link to={'/product/' + product.productId}>View Product Details</Link>
                             <br /> <br />
                             <button type="submit" className={styles.addToCartButton} onClick={() => addToCart(product)}>Add To Cart</button>
+                            {/*<button type="submit" onClick={() => updateProduct(product)}>Edit</button>
+                               <button type="submit" onClick={() => deleteProduct({id})}>Delete This Product</button>*/}
                         </div>
                     )
                 

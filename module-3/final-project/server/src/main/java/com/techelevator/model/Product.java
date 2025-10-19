@@ -10,11 +10,12 @@ public class Product {
     private BigDecimal price;
     private String imageName;
     public Product() {}
-    public Product(int productId, String productSku, String name, String description, String imageName){
+    public Product(int productId, String productSku, String name, String description, BigDecimal price, String imageName){
         this.productId = productId;
         this.productSku = productSku;
         this.name = name;
         this.description = description;
+        this.price = price;
         this.imageName = imageName;
     }
     public int getProductId() {

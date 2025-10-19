@@ -36,6 +36,7 @@ public class JdbcCartDao implements CartDao{
         cartProducts.setCartId(rs.getInt("cart_id"));
         cartProducts.setProductId(rs.getInt("product_id"));
         cartProducts.setName(rs.getString("name"));
+        cartProducts.setImageName(rs.getString("image_name"));
         cartProducts.setPrice(rs.getBigDecimal("price"));
         cartProducts.setQuantity(rs.getInt("quantity"));
         return cartProducts;
@@ -98,7 +99,7 @@ public class JdbcCartDao implements CartDao{
     @Override
     public List <CartProducts> getCartDetails(int cartId) {
         List <CartProducts> cartProducts = new ArrayList<>();
-        String sql = "SELECT cart_products.cart_id, products.product_id, products.name, products.price, cart_products.quantity " +
+        String sql = "SELECT cart_products.cart_id, products.product_id, products.name, products.image_name, products.price, cart_products.quantity " +
                 "FROM cart_products " +
                 "JOIN products ON products.product_id = cart_products.product_id " +
                 "WHERE cart_products.cart_id = ? " +
